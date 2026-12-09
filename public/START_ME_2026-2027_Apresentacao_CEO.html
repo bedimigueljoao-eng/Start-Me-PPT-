@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>START@ME 2026/2027 · Apresentação Executiva ao CEO | Mota-Engil Angola</title>
+<style>
+  :root {
+    --me-navy: #0B2545;
+    --me-navy-deep: #071930;
+    --me-blue: #00579D;
+    --me-blue-light: #EBF3FA;
+    --me-amber: #E87722;
+    --me-amber-warm: #F39200;
+    --me-amber-soft: #FDF7F2;
+    --me-graphite: #2C353D;
+    --me-muted: #5B6773;
+    --me-surface: #FFFFFF;
+    --me-canvas: #F8FAFC;
+    --me-border: #DCE3EC;
+    --green: #166534;
+    --green-bg: #F0FDF4;
+    --green-bd: #BBF7D0;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --red-bd: #FECACA;
+    --warn: #B45309;
+    --warn-bg: #FFFBEB;
+    --warn-bd: #FDE68A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #0B192C;
+    color: #132238;
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: ui-monospace, 'Cascadia Mono', 'Consolas', monospace; font-variant-numeric: tabular-nums; }
+  .display { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; letter-spacing: -0.015em; }
+
+  /* Top Executive Toolbar */
+  .topbar {
+    height: 54px;
+    background: var(--me-navy-deep);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .topbar-brand { font-weight: 700; font-size: 14px; white-space: nowrap; }
+  .topbar-nav { display: flex; gap: 18px; align-items: center; }
+  .topbar-nav button {
+    background: none; border: none; color: #CBD5E1; font-size: 12.5px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; padding: 4px 0; transition: color .15s;
+  }
+  .topbar-nav button:hover, .topbar-nav button.active { color: var(--me-amber-warm); font-weight: 600; }
+  .topbar-actions { display: flex; gap: 8px; align-items: center; }
+  .btn-ctrl {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); color: #fff;
+    padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background .15s;
+  }
+  .btn-ctrl:hover { background: rgba(255,255,255,0.2); }
+  .btn-ctrl.primary { background: var(--me-amber); border-color: var(--me-amber); }
+  .btn-ctrl.primary:hover { background: var(--me-amber-warm); }
+
+  /* Stage */
+  .stage {
+    width: 100%;
+    height: calc(100vh - 54px);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  body.fs-mode .topbar { display: none; }
+  body.fs-mode .stage { height: 100vh; }
+  .deck-scaler {
+    width: 1280px; height: 720px;
+    transform-origin: center center;
+    box-shadow: 0 24px 60px -12px rgba(4,14,30,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    position: relative; overflow: hidden; flex-shrink: 0;
+  }
+  .slide {
+    display: none;
+    width: 1280px; height: 720px;
+    position: relative; overflow: hidden;
+  }
+  .slide.active { display: flex; flex-direction: column; justify-content: space-between; }
+
+  /* Slide Themes */
+  .slide-navy {
+    background: var(--me-navy); color: #fff; padding: 44px 48px;
+  }
+  .slide-navy::before {
+    content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 6px; background: var(--me-amber);
+  }
+  .slide-light {
+    background: var(--me-canvas); color: #132238; padding: 28px 46px 22px;
+  }
+  .slide-light::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--me-navy), var(--me-blue), var(--me-amber));
+  }
+
+  /* Header & Footer inside light slides */
+  .sh {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--me-border); flex-shrink: 0;
+  }
+  .sh-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--me-blue); }
+  .sh-kicker span { color: var(--me-amber); }
+  .sh-title { font-size: 23px; font-weight: 800; color: var(--me-navy); line-height: 1.18; margin-top: 3px; }
+  .sh-sub { font-size: 13px; color: var(--me-muted); margin-top: 3px; max-width: 900px; line-height: 1.35; }
+  .sm { flex: 1; min-height: 0; padding: 14px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .sf {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 10px; border-top: 1px solid var(--me-border);
+    font-size: 11px; color: var(--me-muted); flex-shrink: 0;
+  }
+
+  /* Layout Utilities */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .grid-12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+  .col-3 { grid-column: span 3; } .col-4 { grid-column: span 4; } .col-5 { grid-column: span 5; }
+  .col-6 { grid-column: span 6; } .col-7 { grid-column: span 7; } .col-8 { grid-column: span 8; } .col-9 { grid-column: span 9; }
+
+  .card {
+    background: #fff; border: 1px solid var(--me-border); border-radius: 8px; padding: 14px 16px;
+  }
+  .card-navy {
+    background: #0F315B; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 16px 18px; color: #fff;
+  }
+  .card-amber {
+    background: var(--me-amber-soft); border: 1px solid #F2D5BC; border-radius: 8px; padding: 14px 16px;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th {
+    background: #F1F5F9; color: #4B5563; font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 7px 10px; border-bottom: 1px solid var(--me-border); font-weight: 700;
+  }
+  .th-navy th { background: var(--me-navy); color: #fff; border-bottom: none; }
+  td { padding: 7px 10px; border-bottom: 1px solid #E8EEF5; font-size: 12px; vertical-align: top; line-height: 1.35; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Floating Arrows */
+  .nav-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(7,25,48,0.8); border: 1px solid rgba(255,255,255,0.18); color: #fff;
+    font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    z-index: 20; transition: background .15s;
+  }
+  .nav-arrow:hover:not(:disabled) { background: var(--me-blue); }
+  .nav-arrow:disabled { opacity: 0.25; cursor: default; }
+  .nav-prev { left: 14px; } .nav-next { right: 14px; }
+
+  /* Overview Modal */
+  .overview-modal {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    background: rgba(7,25,48,0.96); padding: 32px; overflow-y: auto; color: #fff;
+  }
+  .overview-modal.open { display: block; }
+  .ov-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1200px; margin: 20px auto 0; }
+  .ov-card {
+    background: #0F2D52; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px;
+    padding: 14px; text-align: left; color: #fff; cursor: pointer; transition: border-color .15s;
+  }
+  .ov-card:hover, .ov-card.current { border-color: var(--me-amber-warm); background: var(--me-blue); }
+
+  /* Interactive Tabs & Simulator Controls */
+  .tab-group { display: inline-flex; gap: 4px; background: #E8EEF5; padding: 4px; border-radius: 8px; }
+  .tab-btn {
+    border: none; background: transparent; padding: 6px 12px; font-size: 12px; font-weight: 600;
+    color: var(--me-graphite); border-radius: 6px; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--me-navy); color: #fff; }
+  .tab-btn.active-amber { background: var(--me-amber); color: #fff; }
+
+  .score-btn {
+    width: 28px; height: 28px; border: none; border-radius: 5px; font-weight: 700; font-size: 12px;
+    background: #F1F5F9; color: #4B5563; cursor: pointer;
+  }
+  .score-btn.active { background: var(--me-blue); color: #fff; }
+
+  /* Print / PDF Export */
+  @media print {
+    @page { size: 16in 9in landscape; margin: 0; }
+    html, body {
+      width: auto; height: auto; overflow: visible !important;
+      background: #fff !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .topbar, .nav-arrow, .overview-modal, .no-print { display: none !important; }
+    .stage { display: block !important; height: auto !important; overflow: visible !important; }
+    .deck-scaler {
+      width: auto !important; height: auto !important;
+      transform: none !important; box-shadow: none !important; overflow: visible !important;
+    }
+    .slide {
+      display: flex !important; flex-direction: column !important; justify-content: space-between !important;
+      width: 1280px !important; height: 720px !important;
+      transform: scale(1.2) !important; transform-origin: top left !important;
+      page-break-after: always !important; break-after: page !important;
+      margin-bottom: 144px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-brand">START@ME 2026/2027 · Mota-Engil Angola</div>
+  <nav class="topbar-nav" aria-label="Secções">
+    <button type="button" onclick="goSlide(0)" data-sec="0">Plano Inicial</button>
+    <button type="button" onclick="goSlide(3)" data-sec="3">Diagnóstico</button>
+    <button type="button" onclick="goSlide(5)" data-sec="5">Implementações</button>
+    <button type="button" onclick="goSlide(10)" data-sec="10">Simulador 100 pts</button>
+    <button type="button" onclick="goSlide(13)" data-sec="13">Próxima Edição</button>
+    <button type="button" onclick="goSlide(15)" data-sec="15">Consolidado &amp; CEO</button>
+  </nav>
+  <div class="topbar-actions">
+    <button type="button" class="btn-ctrl" onclick="toggleOverview()" title="Índice (G)">
+      <span id="slideCounter" class="mono">01 / 17</span>
+    </button>
+    <button type="button" class="btn-ctrl" onclick="window.print()">PDF / Imprimir</button>
+    <button type="button" class="btn-ctrl primary" onclick="toggleFullscreen()">Ecrã Inteiro</button>
+  </div>
+</header>
+
+<main class="stage">
+  <button type="button" class="nav-arrow nav-prev no-print" id="btnPrev" onclick="prevSlide()" aria-label="Anterior">&#8592;</button>
+  <button type="button" class="nav-arrow nav-next no-print" id="btnNext" onclick="nextSlide()" aria-label="Seguinte">&#8594;</button>
+
+  <div class="deck-scaler" id="deckScaler">
+
+    <!-- SLIDE 01: CAPA -->
+    <section class="slide slide-navy active" data-title="Capa Executiva">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:20px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect x="0" y="0" width="11" height="11" fill="#F39200"/><rect x="13" y="0" width="11" height="11" fill="#0073C6"/><rect x="0" y="13" width="11" height="11" fill="#E87722"/><rect x="13" y="13" width="11" height="11" fill="#00579D"/></svg>
+            <div><div style="font-weight:800;font-size:13px;letter-spacing:0.06em;">MOTA-ENGIL</div><div style="font-size:8.5px;letter-spacing:0.28em;color:#CBD5E1;text-align:center;">ANGOLA</div></div>
+          </div>
+          <div style="width:1px;height:30px;background:rgba(255,255,255,0.2);"></div>
+          <div style="background:#fff;padding:5px 12px;border-radius:6px;display:flex;align-items:center;gap:8px;">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect x="1" y="2" width="10" height="10" rx="1" fill="#FDBA74"/><rect x="12" y="1" width="11" height="11" rx="1" fill="#38BDF8"/><rect x="1" y="12" width="10" height="11" rx="1" fill="#EA580C"/><rect x="12" y="12" width="11" height="10" rx="1" fill="#60A5FA"/><circle cx="12" cy="9" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M7 19c0-2.5 2.2-4 5-4s5 1.5 5 4" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+            <div><div style="font-size:15px;font-weight:800;color:#111;line-height:1;">Start<span style="color:#E87722;">ME</span></div><div style="font-size:7.5px;color:#4B5563;">Global Talent Program</div></div>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:#CBD5E1;letter-spacing:0.12em;text-transform:uppercase;">Direção de Recursos Humanos &amp; Formação</div>
+      </div>
+
+      <div class="grid-12" style="align-items:center;margin:auto 0;">
+        <div class="col-7" style="padding-right:16px;">
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--me-amber-warm);margin-bottom:10px;">
+            START@ME · Edição 2026/2027 · Apresentação Executiva ao CEO
+          </div>
+          <h1 class="display" style="font-size:42px;font-weight:800;line-height:1.08;">Programa de Desenvolvimento e Retenção de Talento</h1>
+          <div style="width:64px;height:4px;background:var(--me-amber);margin:18px 0;"></div>
+          <p style="font-size:16.5px;line-height:1.5;color:#E2E8F0;max-width:590px;">
+            Plano de atividades (Dezembro de 2026 a Outubro de 2027), arquitetura de rotações e tutoria, grelha de avaliação de 100 pontos e calendário de decisão de continuidade.
+          </p>
+        </div>
+        <div class="col-5 card-navy" style="padding:24px;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--me-amber-warm);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.14);">O que esta sessão decide</div>
+          <ol style="list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:12px;font-size:13.5px;color:#F1F5F9;">
+            <li><span class="mono" style="color:var(--me-amber-warm);font-weight:700;margin-right:8px;">01</span>Plano de atividades ajustado ao ciclo real de 12 meses e arranque em Fevereiro</li>
+            <li><span class="mono" style="color:var(--me-amber-warm);font-weight:700;margin-right:8px;">02</span>Arquitetura de rotações em clusters, modelo de Buddy e Supervisor</li>
+            <li><span class="mono" style="color:var(--me-amber-warm);font-weight:700;margin-right:8px;">03</span>Grelha de 100 pontos ligada ao Microsoft Forms (3 avaliações até Julho)</li>
+            <li><span class="mono" style="color:var(--me-amber-warm);font-weight:700;margin-right:8px;">04</span>Comités de Talento, critérios e decisão até 30 de Setembro</li>
+            <li><span class="mono" style="color:var(--me-amber-warm);font-weight:700;margin-right:8px;">05</span>Roteiro de piloto vs. próxima edição (Plano Técnico, Projeto Final e 360º)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="grid-4" style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.15);">
+        <div><div class="mono" style="font-size:28px;font-weight:800;">27</div><div style="font-size:11px;color:#CBD5E1;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Trainees ativos</div></div>
+        <div><div class="mono" style="font-size:28px;font-weight:800;">15</div><div style="font-size:11px;color:#CBD5E1;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Áreas operacionais</div></div>
+        <div><div class="mono" style="font-size:28px;font-weight:800;color:var(--me-amber-warm);">Mês 3 / 12</div><div style="font-size:11px;color:#CBD5E1;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Ciclo Dez 2026 – Out 2027</div></div>
+        <div><div class="mono" style="font-size:28px;font-weight:800;">3 Comités</div><div style="font-size:11px;color:#CBD5E1;text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;">Fev · Jun/Jul · Set 2027</div></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: PONTO ATUAL -->
+    <section class="slide slide-light" data-title="Ponto Atual (M3/12)">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>02</span> · Abertura &amp; Plano Inicial</div>
+          <h2 class="sh-title">Mês 3 de 12: Ponto Atual e O Que Muda</h2>
+          <p class="sh-sub">Arrancou em Outubro de 2026 (3 semanas de integração + entrada nas áreas) e fecha em Outubro de 2027. Estamos no Mês 3.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--me-navy);margin-bottom:8px;">
+            <span>Linha temporal do ciclo 2026/2027 · Ponto de situação atual</span>
+            <span class="mono" style="color:var(--me-amber);">Mês 3 de 12 · Dezembro 2026 (Pré-férias coletivas)</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(13,1fr);gap:6px;" id="m13Bar"></div>
+        </div>
+        <div class="grid-3" style="flex:1;">
+          <div class="card">
+            <div style="width:40px;height:4px;background:var(--me-blue);margin-bottom:10px;"></div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-blue);">Já feito · Out – Nov 2026</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--me-navy);margin:4px 0 10px;">Integração &amp; Base Inicial</h3>
+            <ul style="list-style:none;font-size:13px;color:var(--me-graphite);display:flex;flex-direction:column;gap:8px;line-height:1.35;">
+              <li>• 3 semanas de integração cultural, regras e visitas a várias obras.</li>
+              <li>• Entrega dos 27 trainees às 15 áreas na 4.ª semana.</li>
+              <li>• Tutores definidos logo no início do programa.</li>
+              <li>• Acessos, equipamentos e primeiras tarefas.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div style="width:40px;height:4px;background:var(--me-amber);margin-bottom:10px;"></div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Em curso · Dez 2026 – Jan 2027</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--me-navy);margin:4px 0 10px;">Arquitetura &amp; Preparação</h3>
+            <ul style="list-style:none;font-size:13px;color:var(--me-graphite);display:flex;flex-direction:column;gap:8px;line-height:1.35;">
+              <li>• Pausa de férias coletivas na 3.ª semana de Dezembro.</li>
+              <li>• <strong>4 formulários trimestrais de satisfação</strong> (antes era semestral).</li>
+              <li>• Validação de rotações em clusters via modelo Excel pelas chefias.</li>
+              <li>• Nomeação de Buddies e Supervisores de Rotação até 22 Jan.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div style="width:40px;height:4px;background:var(--me-navy);margin-bottom:10px;"></div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-navy);">Em decisão · Fev – Out 2027</div>
+            <h3 style="font-size:16px;font-weight:700;color:var(--me-navy);margin:4px 0 10px;">Desenvolvimento &amp; Decisão</h3>
+            <ul style="list-style:none;font-size:13px;color:var(--me-graphite);display:flex;flex-direction:column;gap:8px;line-height:1.35;">
+              <li>• 2 rotações formais (3 meses cada) com 2 entregáveis validados.</li>
+              <li>• <strong>3 avaliações digitais</strong> (5–7m, ligadas ao plano de estágio).</li>
+              <li>• 3 Comités de Talento para calibrar mérito e preparar vagas.</li>
+              <li>• Decisão até <strong>30 Setembro</strong> · Assinatura de contrato em Outubro.</li>
+            </ul>
+          </div>
+        </div>
+        <div style="background:var(--me-navy);color:#fff;border-radius:8px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;">
+          <div><strong style="color:var(--me-amber-warm);text-transform:uppercase;font-size:11px;margin-right:10px;">Mensagem ao CEO</strong>O programa não precisa de mais burocracia — precisa de critérios objetivos desde Janeiro para decidir com rigor em Setembro.</div>
+          <span class="mono" style="font-size:11px;color:#CBD5E1;">Datas contratuais a confirmar</span>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">02 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 03: PLANO INICIAL E 5 DECISÕES -->
+    <section class="slide slide-light" data-title="Plano & 5 Decisões">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>03</span> · Abertura &amp; Plano Inicial</div>
+          <h2 class="sh-title">Plano de Atividades e Decisões para Fevereiro</h2>
+          <p class="sh-sub">Visão executiva do que acontece mês a mês (Dezembro 2026 – Outubro 2027) e das 5 decisões imediatas.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-8 card" style="padding:0;overflow:hidden;">
+            <div style="background:var(--me-navy);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>Plano de Atividades · Meses, Marcos e Entregas</span>
+              <span style="font-size:11px;font-weight:400;color:#CBD5E1;">Out 2026 – Out 2027</span>
+            </div>
+            <table>
+              <thead><tr><th style="width:20%;">Período</th><th style="width:52%;">O que acontece no terreno</th><th style="width:28%;">Marco &amp; Dono</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Out – Nov 2026</strong><br><span class="mono" style="color:var(--me-amber);font-size:11px;font-weight:700;">M1–M2 · Origem</span></td><td>3 sem. integração e visitas a obras; entrada nas áreas na 4.ª sem.; atribuição inicial de tutores.</td><td><strong style="color:var(--me-blue);">Base instalada</strong><br><span style="font-size:11px;color:var(--me-muted);">RHD &amp; Chefias</span></td></tr>
+                <tr><td><strong>Dez 26 – Jan 27</strong><br><span class="mono" style="color:var(--me-amber);font-size:11px;font-weight:700;">M3–M4 · Ajuste</span></td><td>Férias coletivas no fim de Dez; 1.º Form. Satisfação (5 Jan); clusters (15 Jan); buddies/supervisores (22 Jan); critérios (31 Jan).</td><td><strong style="color:var(--me-blue);">1.ª Avaliação (Jan/Fev)</strong><br><span style="font-size:11px;color:var(--me-muted);">Direção, RHD &amp; Chefias</span></td></tr>
+                <tr><td><strong>Fev – Abr 2027</strong><br><span class="mono" style="color:var(--me-amber);font-size:11px;font-weight:700;">M5–M7 · Rot. 1</span></td><td>Rotação 1 (3 meses, SHEQ onda 1); 1.º Comité (Fev); Formação 1 (Fev); 2.º Form. Satisfação (5 Abr); Encontro Tutores + Team Building (Abr).</td><td><strong style="color:var(--me-blue);">2.ª Avaliação (Abr)</strong><br><span style="font-size:11px;color:var(--me-muted);">Supervisores, Tutores &amp; RHD</span></td></tr>
+                <tr><td><strong>Mai – Jul 2027</strong><br><span class="mono" style="color:var(--me-amber);font-size:11px;font-weight:700;">M8–M10 · Rot. 2</span></td><td>Rotação 2 (3 meses, SHEQ onda 2); Formação 2 (Mai); Peer Network 6m (Mai); 2.º Comité (Jun/Jul); 3.º Form. Satisfação (5 Jul).</td><td><strong style="color:var(--me-blue);">3.ª Avaliação final (Jul)</strong><br><span style="font-size:11px;color:var(--me-muted);">Supervisores, Tutores &amp; RHD</span></td></tr>
+                <tr><td><strong>Ago – Out 2027</strong><br><span class="mono" style="color:var(--me-amber);font-size:11px;font-weight:700;">M11–M12 · Fecho</span></td><td>Consolidação e levantamento de vagas (Ago); Formação 3 (Ago); 3.º Comité Final (Set); Decisão até 30 Set; Contratos (Out).</td><td><strong style="color:var(--green);">30 Set · Contratos Out</strong><br><span style="font-size:11px;color:var(--me-muted);">CEO, Direção &amp; RHD</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-4 card-amber" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Desbloqueio de Fevereiro</div>
+            <h3 style="font-size:15.5px;font-weight:700;color:var(--me-navy);margin-bottom:4px;">5 Decisões Imediatas</h3>
+            <div style="background:#fff;border:1px solid #E6DCD2;border-radius:6px;padding:8px 10px;font-size:12px;"><strong>1. Aprovar arquitetura</strong> — Rotações, buddy, supervisor e comités. <div class="mono" style="font-size:10.5px;color:var(--me-amber);font-weight:700;margin-top:2px;">Direção / CEO · Hoje</div></div>
+            <div style="background:#fff;border:1px solid #E6DCD2;border-radius:6px;padding:8px 10px;font-size:12px;"><strong>2. Validar grelha de 100 pts</strong> — Ligação ao Forms (3x) e mínimos. <div class="mono" style="font-size:10.5px;color:var(--me-amber);font-weight:700;margin-top:2px;">Direção / CEO · Hoje</div></div>
+            <div style="background:#fff;border:1px solid #E6DCD2;border-radius:6px;padding:8px 10px;font-size:12px;"><strong>3. Validar clusters e Excel</strong> — Capacidade recetora e ondas SHEQ. <div class="mono" style="font-size:10.5px;color:var(--me-blue);font-weight:700;margin-top:2px;">Chefias · Até 15 Jan</div></div>
+            <div style="background:#fff;border:1px solid #E6DCD2;border-radius:6px;padding:8px 10px;font-size:12px;"><strong>4. Nomear buddies e supervisores</strong> — 14–20 buddies + recetores. <div class="mono" style="font-size:10.5px;color:var(--me-blue);font-weight:700;margin-top:2px;">Chefias / RHD · Até 22 Jan</div></div>
+            <div style="background:#fff;border:1px solid #E6DCD2;border-radius:6px;padding:8px 10px;font-size:12px;"><strong>5. Autorizar calendário 30 Set</strong> — Critérios claros em Janeiro. <div class="mono" style="font-size:10.5px;color:var(--me-blue);font-weight:700;margin-top:2px;">Direção · Até 31 Jan</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">03 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 04: DIAGNÓSTICO -->
+    <section class="slide slide-light" data-title="Diagnóstico Anterior">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>04</span> · Diagnóstico</div>
+          <h2 class="sh-title">Diagnóstico Anterior (6 vs. 11 Meses) e Evolução</h2>
+          <p class="sh-sub">Edição anterior aos 6 meses (n = 29) e 11 meses (n = 26). Experiência positiva (88,5%), mas falta de clareza nos critérios duplicou.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-7 card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+            <div style="background:var(--me-navy);color:#fff;padding:10px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>Indicadores da Edição Anterior</span><span style="font-size:11px;font-weight:400;color:#CBD5E1;">5 melhoraram · 2 agravaram · 1 estável</span>
+            </div>
+            <table>
+              <thead><tr><th>Indicador</th><th style="text-align:right;">6 Meses</th><th style="text-align:right;">11 Meses</th><th style="text-align:right;">Variação</th></tr></thead>
+              <tbody>
+                <tr><td>Satisfação positiva</td><td class="mono" style="text-align:right;">72,0%</td><td class="mono" style="text-align:right;font-weight:700;">88,5%</td><td class="mono" style="text-align:right;color:var(--green);font-weight:700;">+16,5 p.p.</td></tr>
+                <tr><td><strong>Critérios pouco claros</strong></td><td class="mono" style="text-align:right;">21,0%</td><td class="mono" style="text-align:right;font-weight:700;">42,3%</td><td class="mono" style="text-align:right;color:var(--red);font-weight:700;">+21,3 p.p.</td></tr>
+                <tr><td>Feedback formal não regular</td><td class="mono" style="text-align:right;">76,0%</td><td class="mono" style="text-align:right;font-weight:700;">69,2%</td><td class="mono" style="text-align:right;color:var(--warn);font-weight:700;">−6,8 p.p.</td></tr>
+                <tr><td>Baixa aplicação da formação</td><td class="mono" style="text-align:right;">48,0%</td><td class="mono" style="text-align:right;font-weight:700;">38,5%</td><td class="mono" style="text-align:right;color:var(--green);font-weight:700;">−9,5 p.p.</td></tr>
+                <tr><td>Reuniões raras ou inexistentes</td><td class="mono" style="text-align:right;">31,0%</td><td class="mono" style="text-align:right;font-weight:700;">26,9%</td><td class="mono" style="text-align:right;color:var(--green);font-weight:700;">−4,1 p.p.</td></tr>
+                <tr><td>Risco estável</td><td class="mono" style="text-align:right;">65,5%</td><td class="mono" style="text-align:right;font-weight:700;">73,1%</td><td class="mono" style="text-align:right;color:var(--green);font-weight:700;">+7,6 p.p.</td></tr>
+                <tr><td>Risco crítico</td><td class="mono" style="text-align:right;">10,3%</td><td class="mono" style="text-align:right;font-weight:700;">15,4%</td><td class="mono" style="text-align:right;color:var(--red);font-weight:700;">+5,1 p.p.</td></tr>
+                <tr><td>Risco muito crítico</td><td class="mono" style="text-align:right;">6,9%</td><td class="mono" style="text-align:right;font-weight:700;">0,0%</td><td class="mono" style="text-align:right;color:var(--green);font-weight:700;">−6,9 p.p.</td></tr>
+              </tbody>
+            </table>
+            <div style="padding:8px 14px;background:var(--me-canvas);border-top:1px solid var(--me-border);font-size:11px;color:var(--me-muted);margin-top:auto;">Leitura: amostras diferentes (n=29 e n=26); lê-se a direção da mudança, não causalidade direta.</div>
+          </div>
+          <div class="col-5" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--green);margin-bottom:6px;">O que preservamos e reforçamos (5)</div>
+              <ul style="list-style:none;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+                <li>✓ <strong>Satisfação trimestral</strong> (4 momentos fixos; antes semestral).</li>
+                <li>✓ <strong>Tutor próximo</strong> adaptado ao tempo real da chefia.</li>
+                <li>✓ <strong>3 formações comportamentais</strong> com aplicação verificada.</li>
+                <li>✓ <strong>Painel de indicadores</strong> ligado aos formulários trimestrais.</li>
+                <li>✓ <strong>Matriz de riscos</strong> alimentada pelos alertas reais.</li>
+              </ul>
+            </div>
+            <div class="card" style="flex:1;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--red);margin-bottom:6px;">O que fechamos nesta edição (5 lacunas)</div>
+              <ul style="list-style:none;font-size:12.5px;display:flex;flex-direction:column;gap:6px;">
+                <li>• <strong>Sem rotações:</strong> conhecia só 1 área durante 12 meses.</li>
+                <li>• <strong>Sem Buddy formal:</strong> integração dependia da equipa.</li>
+                <li>• <strong>Avaliação vaga:</strong> passa a <strong>vinculada ao plano de estágio</strong>.</li>
+                <li>• <strong>Arbitrariedade percebida:</strong> 42,3% desconheciam critérios.</li>
+                <li>• <strong>Formação única:</strong> desenho técnico por família (piloto/27–28).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">04 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 05: POPULAÇÃO 27 / 15 -->
+    <section class="slide slide-light" data-title="27 Trainees · 15 Áreas">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>05</span> · Diagnóstico</div>
+          <h2 class="sh-title">População Atual: 27 Trainees em 15 Áreas</h2>
+          <p class="sh-sub">A concentração desigual exige rotação em ondas para SHEQ (22%) e rede de apoio (Buddy) nas 9 áreas com trainee único.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-8 card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #E2E8F0;font-size:13.5px;font-weight:700;color:var(--me-navy);">
+              <span>Distribuição dos 27 Trainees por Área</span><span class="mono" style="font-size:11.5px;color:var(--me-muted);">Total = 27</span>
+            </div>
+            <div id="popChart" style="display:flex;flex-direction:column;gap:5px;margin:auto 0;"></div>
+          </div>
+          <div class="col-4" style="display:flex;flex-direction:column;gap:12px;justify-content:space-between;">
+            <div class="card"><div class="mono" style="font-size:30px;font-weight:800;color:var(--me-amber);">22%</div><div style="font-weight:700;font-size:14.5px;color:var(--me-navy);margin:4px 0;">SHEQ concentra 6 trainees</div><p style="font-size:12.5px;color:var(--me-muted);line-height:1.35;">Rodar 6 pessoas no mesmo mês paralisaria a área. Solução: <strong>rotação em duas ondas (3 na Onda 1 + 3 na Onda 2)</strong>.</p></div>
+            <div class="card"><div class="mono" style="font-size:30px;font-weight:800;color:var(--me-navy);">9 áreas</div><div style="font-weight:700;font-size:14.5px;color:var(--me-navy);margin:4px 0;">Apenas 1 trainee na área</div><p style="font-size:12.5px;color:var(--me-muted);line-height:1.35;">Sem conflito para rodar, mas risco de isolamento. Solução: <strong>Buddy formal</strong> e <strong>Peer Network aos 6 meses</strong>.</p></div>
+            <div class="card"><div class="mono" style="font-size:30px;font-weight:800;color:var(--me-blue);">3 áreas</div><div style="font-weight:700;font-size:14.5px;color:var(--me-navy);margin:4px 0;">Com 2 ou 3 trainees</div><p style="font-size:12.5px;color:var(--me-muted);line-height:1.35;">SINF (3), Metalomecânica (3), Laboratório (2), Novicer (2) e Comercial (2) permitem pares naturais.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">05 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 06: ARQUITETURA 4 CAMADAS -->
+    <section class="slide slide-light" data-title="4 Camadas do Programa">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>06</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Arquitetura em 4 Camadas Sem Burocracia</h2>
+          <p class="sh-sub">Liga experiência, pessoas, desenvolvimento e decisão — usando o trabalho real sem acrescentar relatórios às chefias.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div style="display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center;">
+          <div class="card" style="padding:0;display:grid;grid-template-columns:3fr 6fr 3fr;overflow:hidden;">
+            <div style="background:var(--me-blue);color:#fff;padding:14px 16px;"><div class="mono" style="font-size:10.5px;opacity:.8;">CAMADA 01</div><div style="font-weight:800;font-size:16px;">EXPERIÊNCIA</div><div style="font-size:11.5px;opacity:.9;">O que o trainee faz</div></div>
+            <div style="padding:12px 16px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;justify-content:center;"><div>• 2 rotações formais (3m cada) com 2 entregáveis concretos validados</div><div>• Visitas operacionais já integradas nas 3 semanas iniciais</div><div>• Job shadowing opcional (só se focado na função-alvo em Setembro)</div></div>
+            <div style="background:var(--me-canvas);border-left:1px solid var(--me-border);padding:12px 16px;font-size:12px;"><strong style="font-size:10px;text-transform:uppercase;color:var(--me-muted);">Resolve</strong><br>Conhecer apenas 1 área durante 12 meses.</div>
+          </div>
+          <div class="card" style="padding:0;display:grid;grid-template-columns:3fr 6fr 3fr;overflow:hidden;">
+            <div style="background:var(--me-amber);color:#fff;padding:14px 16px;"><div class="mono" style="font-size:10.5px;opacity:.8;">CAMADA 02</div><div style="font-weight:800;font-size:16px;">PESSOAS</div><div style="font-size:11.5px;opacity:.9;">Com quem aprende</div></div>
+            <div style="padding:12px 16px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;justify-content:center;"><div>• Tutor (muitas vezes chefia direta; acompanhamento ajustado ao tempo)</div><div>• Buddy colaborador (2–5 anos de casa, sem papel de avaliação)</div><div>• Supervisor de Rotação (responsável da área recetora nos 3 meses)</div></div>
+            <div style="background:var(--me-canvas);border-left:1px solid var(--me-border);padding:12px 16px;font-size:12px;"><strong style="font-size:10px;text-transform:uppercase;color:var(--me-muted);">Resolve</strong><br>Separa apoio informal de avaliação técnica.</div>
+          </div>
+          <div class="card" style="padding:0;display:grid;grid-template-columns:3fr 6fr 3fr;overflow:hidden;">
+            <div style="background:var(--me-navy);color:#fff;padding:14px 16px;"><div class="mono" style="font-size:10.5px;opacity:.8;">CAMADA 03</div><div style="font-weight:800;font-size:16px;">DESENVOLVIMENTO</div><div style="font-size:11.5px;opacity:.9;">Como evolui</div></div>
+            <div style="padding:12px 16px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;justify-content:center;"><div>• Modelo 70-20-10: 70% trabalho real, 20% pessoas, 10% formação</div><div>• 3 formações comportamentais com verificação simples no posto</div><div>• Plano técnico por família (piloto interno 2027; completo 2027/28)</div></div>
+            <div style="background:var(--me-canvas);border-left:1px solid var(--me-border);padding:12px 16px;font-size:12px;"><strong style="font-size:10px;text-transform:uppercase;color:var(--me-muted);">Resolve</strong><br>Substitui formação genérica por competência de posto.</div>
+          </div>
+          <div class="card" style="padding:0;display:grid;grid-template-columns:3fr 6fr 3fr;overflow:hidden;">
+            <div style="background:var(--green);color:#fff;padding:14px 16px;"><div class="mono" style="font-size:10.5px;opacity:.8;">CAMADA 04</div><div style="font-weight:800;font-size:16px;">DECISÃO</div><div style="font-size:11.5px;opacity:.9;">Como se decide</div></div>
+            <div style="padding:12px 16px;font-size:12.5px;display:flex;flex-direction:column;gap:3px;justify-content:center;"><div>• 3 avaliações digitais (5–7m Forms) ligadas ao plano de estágio</div><div>• Grelha de 100 pontos e 3 Comités de Talento (Fev, Jun/Jul, Set)</div><div>• Critérios conhecidos em Jan; decisão até 30 de Setembro</div></div>
+            <div style="background:var(--me-canvas);border-left:1px solid var(--me-border);padding:12px 16px;font-size:12px;"><strong style="font-size:10px;text-transform:uppercase;color:var(--me-muted);">Resolve</strong><br>Elimina a perceção de arbitrariedade (42,3%).</div>
+          </div>
+        </div>
+        <div style="background:var(--me-blue-light);border:1px solid #C6DCF0;border-radius:8px;padding:10px 16px;font-size:12.5px;color:var(--me-navy);">
+          <strong>Princípio anti-burocracia:</strong> Nenhuma camada cria relatórios novos — a experiência usa o trabalho real, as pessoas usam a cadência trimestral e a decisão usa os registos existentes.
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">06 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 07: CADÊNCIA E 3 AVALIAÇÕES -->
+    <section class="slide slide-light" data-title="Cadência & Avaliações">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>07</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Cadência Realista de Reuniões e 3 Avaliações</h2>
+          <p class="sh-sub">Ajustada ao pouco tempo dos tutores (frequentemente chefias diretas) e às férias coletivas de Dezembro.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-7" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber);margin-bottom:4px;">Porquê ajustar de 4 para 3 avaliações formais</div>
+              <p style="font-size:12.5px;line-height:1.4;">Ficam <strong>3 semanas em integração (Out)</strong>, entram nas áreas na <strong>4.ª semana</strong> e param nas <strong>férias coletivas (3.ª sem. Dez)</strong>. Avaliar em Dezembro seria prematuro. Ajustar para <strong>3 momentos reais</strong> reduz carga e garante a última nota em <strong>Julho antes de Setembro</strong>.</p>
+            </div>
+            <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="display:flex;justify-content:space-between;border-bottom:1px solid #E2E8F0;padding-bottom:8px;font-size:13.5px;font-weight:700;color:var(--me-navy);">
+                <span>3 Avaliações (5–7 min · Microsoft Forms)</span><span class="mono" style="font-size:11px;color:var(--me-blue);">Ligada ao Plano de Estágio</span>
+              </div>
+              <div class="grid-3" style="gap:10px;margin:10px 0;">
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:10px;"><div class="mono" style="font-size:11px;font-weight:700;color:var(--me-blue);">AVALIAÇÃO 1</div><div style="font-weight:700;font-size:14.5px;margin:2px 0 6px;">Jan / Fev 2027</div><p style="font-size:11.5px;color:var(--me-muted);">Pós-férias (~3 meses de área). Mede adaptação e primeiros entregáveis na origem.</p></div>
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:10px;"><div class="mono" style="font-size:11px;font-weight:700;color:var(--me-amber);">AVALIAÇÃO 2</div><div style="font-weight:700;font-size:14.5px;margin:2px 0 6px;">Abril 2027</div><p style="font-size:11.5px;color:var(--me-muted);">Fecho da Rotação 1. Inclui contributo do Supervisor recetor sobre 2 entregáveis.</p></div>
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:10px;"><div class="mono" style="font-size:11px;font-weight:700;color:var(--green);">AVALIAÇÃO 3</div><div style="font-weight:700;font-size:14.5px;margin:2px 0 6px;">Julho 2027</div><p style="font-size:11.5px;color:var(--me-muted);">Fecho da Rotação 2 (antes de Setembro). Base direta para o Comité Final.</p></div>
+              </div>
+              <div style="font-size:11.5px;color:var(--me-muted);border-top:1px solid #E2E8F0;padding-top:8px;"><strong>Reunião com Tutor:</strong> Mensal opcional segundo necessidade; <strong>trimestral obrigatória</strong> (30m) para entregáveis e melhoria.</div>
+            </div>
+          </div>
+          <div class="col-5 card-navy" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber-warm);">Fluxo Prático Sem Sobrecarga</div>
+              <h3 style="font-size:16.5px;font-weight:700;margin:4px 0 12px;">Forms primeiro ou reunião primeiro?</h3>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;">
+                <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:9px 11px;"><strong style="color:var(--me-amber-warm);">1. Preparação (5 min · Trainee)</strong><br>Lista os entregáveis concluídos face ao plano de estágio.</div>
+                <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:9px 11px;"><strong style="color:var(--me-amber-warm);">2. Microsoft Forms (5–7 min · Tutor/Chefia)</strong><br>Preenche 6 critérios (1–5) antes ou no fecho da reunião.</div>
+                <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:9px 11px;"><strong style="color:var(--me-amber-warm);">3. Consolidação Automática (RH)</strong><br>Gera ficha de pontuação e devolve à Chefia e ao Trainee.</div>
+                <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:9px 11px;"><strong style="color:var(--me-amber-warm);">4. Reunião Trimestral de Devolução (20–30m)</strong><br>Trainee vê a nota e sabe o que melhorar antes do ciclo seguinte.</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:#CBD5E1;border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;">Partilha obrigatória: após a reunião, o resultado final é confirmado ao RH.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">07 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 08: BUDDY, SUPERVISOR E JOB SHADOWING -->
+    <section class="slide slide-light" data-title="Buddy & 5 Papéis">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>08</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Buddy, Supervisor de Rotação e Job Shadowing</h2>
+          <p class="sh-sub">Clarificação prática de quem apoia sem avaliar, porque existe Supervisor de Rotação e quando faz sentido o Job Shadowing.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-5 card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E2E8F0;padding-bottom:8px;">
+                <div><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Novo Papel</div><h3 style="font-size:15.5px;font-weight:700;color:var(--me-navy);">Buddy Colaborador</h3></div>
+                <span class="mono" style="font-size:11px;font-weight:700;background:var(--me-blue-light);color:var(--me-blue);padding:3px 8px;border-radius:4px;">14–20 Buddies (1:1–2)</span>
+              </div>
+              <p style="font-size:12px;color:var(--me-muted);margin:8px 0;line-height:1.35;"><strong>Porquê criar:</strong> 9 áreas têm só 1 trainee e chefias têm pouco tempo para dúvidas informais. Acelera rede interna sem receio de avaliação.</p>
+              <div class="grid-2" style="gap:8px;">
+                <div style="background:var(--green-bg);border:1px solid var(--green-bd);border-radius:6px;padding:8px;font-size:11.5px;"><strong style="color:var(--green);font-size:10.5px;">FAZ (20–30m/mês)</strong><br>• Cultura e regras informais<br>• Pontes entre áreas<br>• Dúvidas do dia a dia<br>• Apoio na rotação</div>
+                <div style="background:var(--red-bg);border:1px solid var(--red-bd);border-radius:6px;padding:8px;font-size:11.5px;"><strong style="color:var(--red);font-size:10.5px;">NÃO FAZ</strong><br>× Não avalia<br>× Não reporta nota<br>× Não substitui tutor<br>× Não decide vaga</div>
+              </div>
+            </div>
+            <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:8px;font-size:11px;"><strong>Critério:</strong> Colaborador com <strong>2–5 anos de empresa</strong> (preferencialmente área vizinha/diferente; ou mesma área sem relação de avaliação).</div>
+          </div>
+          <div class="col-7" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="card" style="padding:0;overflow:hidden;">
+              <table class="th-navy">
+                <thead><tr><th>Papel</th><th>Função Prática</th><th>Cadência</th><th>Avalia?</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Buddy</strong></td><td>Integração informal, rede e dúvidas práticas</td><td class="mono">Mensal 20–30m</td><td style="color:var(--red);font-weight:700;">Não</td></tr>
+                  <tr><td><strong>Tutor (Origem)</strong></td><td>Plano de estágio e orientação técnica</td><td class="mono">Trimestral (+ opc.)</td><td style="color:var(--blue);font-weight:700;">Sim · contínua</td></tr>
+                  <tr style="background:#FFFBEB;"><td><strong>Supervisor Rotação</strong></td><td>Chefia recetora durante os 3 meses de rotação</td><td class="mono">Início e fecho</td><td style="color:var(--me-amber);font-weight:700;">Sim · entregáveis</td></tr>
+                  <tr><td><strong>Chefia Direta</strong></td><td>Forms 5–7m e decisão (muitas vezes é o Tutor)</td><td class="mono">Jan/Fev · Abr · Jul</td><td style="color:var(--blue);font-weight:700;">Sim · decisão</td></tr>
+                  <tr><td><strong>RHD &amp; Formação</strong></td><td>Formulários, comités e devolução de notas</td><td class="mono">Contínua</td><td style="color:var(--me-muted);font-weight:700;">Consolida apenas</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid-2" style="gap:10px;flex:1;">
+              <div class="card"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Porque existe Supervisor de Rotação?</div><p style="font-size:12px;margin-top:4px;line-height:1.35;">Nos 3 meses fora da área de origem, o tutor original não está no terreno recetor. Não é um cargo novo: é o responsável recetor que valida os 2 entregáveis da rotação.</p></div>
+              <div class="card"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-blue);">Job Shadowing faz sentido?</div><p style="font-size:12px;margin-top:4px;line-height:1.35;">Observação curta (1–2 sem.) sem entregáveis. Como já visitam obras na integração, manter em Setembro <strong>apenas focado na vaga-alvo</strong> (ou suprimir para evitar redundância).</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">08 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 09: ROTAÇÕES, CLUSTERS E EXCEL -->
+    <section class="slide slide-light" data-title="Clusters & Modelo Excel">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>09</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Rotações, 5 Clusters e Modelo Excel para Chefias</h2>
+          <p class="sh-sub">Validadas pelas chefias e tutores dentro de 5 clusters de afinidade técnica, com modelo Excel pronto a descarregar.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="tab-group">
+            <button type="button" class="tab-btn active" onclick="setRotTab('clusters', this)">5 Clusters de Afinidade</button>
+            <button type="button" class="tab-btn" onclick="setRotTab('matrix', this)">Matriz (13 Combinações)</button>
+            <button type="button" class="tab-btn" onclick="setRotTab('excel', this)">Exemplo Modelo Excel</button>
+          </div>
+          <button type="button" class="btn-ctrl" style="background:var(--me-blue);border-color:var(--me-blue);" onclick="downloadExcelCsv()">Descarregar Modelo Excel (.csv)</button>
+        </div>
+        <div id="rotContent" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">09 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 10: COMITÉS, CRITÉRIOS E TAXAS -->
+    <section class="slide slide-light" data-title="Comités & Critérios">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>10</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Comités de Talento, Critérios e Taxas de Continuidade</h2>
+          <p class="sh-sub">O que é o Comité, regras claras desde Janeiro e como as 3 taxas distinguem mérito de vaga disponível.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-5 card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-blue);">O que é e como funciona</div>
+              <h3 style="font-size:15.5px;font-weight:700;color:var(--me-navy);margin-bottom:6px;">Comité de Talento (3 Sessões)</h3>
+              <p style="font-size:12px;color:var(--me-muted);margin-bottom:10px;line-height:1.35;">Sessão de calibração (15m/trainee) onde informação recolhida vira decisão em ata. <strong>Não avalia do zero — calibra e decide.</strong></p>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:11.5px;">
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:8px;"><strong>1.º Comité · Fev 2027</strong> <span style="float:right;color:var(--me-blue);font-weight:700;">Leitura inicial</span><div style="color:var(--me-muted);">Corrige desvios cedo, não em Setembro.</div></div>
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:8px;"><strong>2.º Comité · Jun/Jul 2027</strong> <span style="float:right;color:var(--me-amber);font-weight:700;">Prontidão</span><div style="color:var(--me-muted);">Pré-seleção e planos de recuperação.</div></div>
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:8px;"><strong>3.º Comité · Set 2027</strong> <span style="float:right;color:var(--green);font-weight:700;">Decisão final</span><div style="color:var(--me-muted);">Recomendação, vagas e aviso até 30 Set.</div></div>
+              </div>
+            </div>
+            <div style="font-size:11.5px;border-top:1px solid #E2E8F0;padding-top:8px;"><strong>Participantes:</strong> RHD (modera), Chefia Direta, Tutor e Direção.</div>
+          </div>
+          <div class="col-4 card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Regras desde Janeiro</div>
+              <h3 style="font-size:15.5px;font-weight:700;color:var(--me-navy);margin-bottom:8px;">Requisitos &amp; Faixas</h3>
+              <div class="grid-2" style="gap:6px;margin-bottom:8px;font-size:11.5px;">
+                <div style="background:var(--me-canvas);border:1px solid #E2E8F0;border-radius:4px;padding:6px;">Nota global<div class="mono" style="font-weight:800;font-size:14px;">≥ 70%</div></div>
+                <div style="background:var(--me-canvas);border:1px solid #E2E8F0;border-radius:4px;padding:6px;">Nota técnica<div class="mono" style="font-weight:800;font-size:14px;">≥ 60%</div></div>
+                <div style="background:var(--me-canvas);border:1px solid #E2E8F0;border-radius:4px;padding:6px;">Participação<div class="mono" style="font-weight:800;font-size:14px;">≥ 80%</div></div>
+                <div style="background:var(--me-canvas);border:1px solid #E2E8F0;border-radius:4px;padding:6px;">Rotações/Conduta<div style="font-weight:700;font-size:12px;">Concluídas / Limpa</div></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:5px;font-size:11.5px;">
+                <div style="background:var(--green-bg);border:1px solid var(--green-bd);padding:5px 8px;border-radius:4px;display:flex;justify-content:space-between;"><strong class="mono" style="color:var(--green);">85–100%</strong><span>Pronto (Recomendação direta)</span></div>
+                <div style="background:var(--me-blue-light);border:1px solid #C6DCF0;padding:5px 8px;border-radius:4px;display:flex;justify-content:space-between;"><strong class="mono" style="color:var(--me-blue);">70–84%</strong><span>Elegível (c/ plano desenvolvimento)</span></div>
+                <div style="background:var(--warn-bg);border:1px solid var(--warn-bd);padding:5px 8px;border-radius:4px;display:flex;justify-content:space-between;"><strong class="mono" style="color:var(--warn);">60–69%</strong><span>Em observação</span></div>
+                <div style="background:var(--red-bg);border:1px solid var(--red-bd);padding:5px 8px;border-radius:4px;display:flex;justify-content:space-between;"><strong class="mono" style="color:var(--red);">&lt; 60%</strong><span>Não elegível</span></div>
+              </div>
+            </div>
+            <div class="card-amber" style="padding:8px;font-size:11px;"><strong>Regra essencial:</strong> A nota NÃO garante vaga automaticamente — depende de <strong>vaga, necessidade e orçamento</strong>.</div>
+          </div>
+          <div class="col-3 card-navy" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-amber-warm);">Cálculo RHD (Zero p/ Tutores)</div>
+              <h3 style="font-size:14.5px;font-weight:700;margin:4px 0 8px;">3 Taxas de Fecho</h3>
+              <p style="font-size:11.5px;color:#CBD5E1;margin-bottom:10px;">Reportadas pelo RHD ao CEO após o 3.º Comité para separar <strong>mérito</strong> de <strong>vagas</strong>:</p>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:11.5px;">
+                <div style="background:rgba(255,255,255,0.1);padding:8px;border-radius:6px;"><strong style="color:var(--me-amber-warm);">1. Elegibilidade</strong><br>Cumpriram os mínimos (≥70%).</div>
+                <div style="background:rgba(255,255,255,0.1);padding:8px;border-radius:6px;"><strong style="color:var(--me-amber-warm);">2. Recomendação</strong><br>Recomendados pelo Comité.</div>
+                <div style="background:rgba(255,255,255,0.1);padding:8px;border-radius:6px;"><strong style="color:var(--me-amber-warm);">3. Continuidade Efetiva</strong><br>Contratados face às vagas reais.</div>
+              </div>
+            </div>
+            <div style="font-size:10.5px;color:#CBD5E1;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;">Só existem valores após Setembro.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">10 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 11: SIMULADOR 100 PONTOS -->
+    <section class="slide slide-light" data-title="Simulador 100 Pontos">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>11</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Grelha de 100 Pontos e Simulação Prática</h2>
+          <p class="sh-sub">Ligação direta entre o Microsoft Forms (1–5) e os 100 pontos, com simulação ao vivo e ficha de devolução RH → Chefia e Trainee.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="tab-group">
+            <button type="button" class="tab-btn active" id="simModeAtual" onclick="setSimMode('atual')">Edição Atual (Chefia/Tutor + Supervisor)</button>
+            <button type="button" class="tab-btn" id="simModeFuturo" onclick="setSimMode('futuro')">Edição Futura (c/ Projeto Final 5%)</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:11.5px;">
+            <span style="color:var(--me-muted);font-weight:600;">Simular caso:</span>
+            <button type="button" class="score-btn" style="width:auto;padding:0 10px;color:var(--green);" onclick="applyPreset('top')">Alto Desempenho</button>
+            <button type="button" class="score-btn" style="width:auto;padding:0 10px;color:var(--me-blue);" onclick="applyPreset('mid')">Elegível</button>
+            <button type="button" class="score-btn" style="width:auto;padding:0 10px;color:var(--warn);" onclick="applyPreset('low')">Em Observação</button>
+          </div>
+        </div>
+        <div class="grid-12" style="flex:1;">
+          <div class="col-7 card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+            <div style="background:var(--me-navy);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+              <span>Microsoft Forms (1 a 5) → Pontos Ponderados</span><span class="mono" style="font-weight:400;color:#CBD5E1;">(Nota ÷ 5) × Peso</span>
+            </div>
+            <div id="simRows" style="padding:6px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-around;"></div>
+          </div>
+          <div class="col-5" style="display:flex;flex-direction:column;gap:10px;">
+            <div id="simResultBox" class="card" style="padding:14px 16px;"></div>
+            <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Ficha de Devolução RH → Chefia &amp; Trainee</div>
+                <div id="simFeedbackText" style="font-size:12px;color:var(--me-graphite);margin-top:8px;line-height:1.45;"></div>
+              </div>
+              <div style="font-size:10.5px;color:var(--me-muted);border-top:1px solid #E2E8F0;padding-top:8px;">Escala: 1–2 Abaixo · 3 Cumpre c/ apoio · 4 Autónomo · 5 Referência</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">11 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 12: TEAM BUILDING & CONFIDENCIALIDADE -->
+    <section class="slide slide-light" data-title="Team Building & Dados">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>12</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Team Building de Abril, Tutores e Confidencialidade</h2>
+          <p class="sh-sub">Abril de 2027 (6 meses): encontro de alinhamento com tutores em separado e Team Building dos trainees no mesmo dia.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-7" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:8px;"><span style="color:var(--me-amber);text-transform:uppercase;">Abril 2027 · Local: Petrangol (a confirmar)</span><span class="mono" style="color:var(--me-blue);">Após 2.º Formulário (5 Abr)</span></div>
+              <div class="grid-2" style="gap:10px;">
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:10px;"><strong style="color:var(--me-navy);font-size:13.5px;">1. Encontro RH &amp; Tutores</strong><div style="font-size:11px;color:var(--me-blue);font-weight:700;">Em momento/dia separado</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:4px;">Análise de resultados <strong>agregados</strong> dos formulários de satisfação e plano de melhoria pré-Rotação 2.</p></div>
+                <div style="background:var(--me-canvas);border:1px solid var(--me-border);border-radius:6px;padding:10px;"><strong style="color:var(--me-navy);font-size:13.5px;">2. Team Building Trainees</strong><div style="font-size:11px;color:var(--me-amber);font-weight:700;">4 horas · 2 datas alternativas</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:4px;">Reúne os 27 trainees para quebrar isolamento das 9 áreas únicas e consolidar equipa.</p></div>
+              </div>
+            </div>
+            <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-weight:700;font-size:13.5px;color:var(--me-navy);">4 Dinâmicas Práticas do Team Building</div>
+              <div class="grid-2" style="gap:8px;font-size:12px;">
+                <div style="border:1px solid #E2E8F0;border-radius:6px;padding:8px;"><strong class="mono" style="color:var(--me-amber);">01</strong> <strong>Quem é quem:</strong> Apresentações cruzadas em pares novos.</div>
+                <div style="border:1px solid #E2E8F0;border-radius:6px;padding:8px;"><strong class="mono" style="color:var(--me-amber);">02</strong> <strong>Desafio misto:</strong> Problema real resolvido em 60m.</div>
+                <div style="border:1px solid #E2E8F0;border-radius:6px;padding:8px;"><strong class="mono" style="color:var(--me-amber);">03</strong> <strong>Retrospetiva 6m:</strong> O que manter e ajustar até Outubro.</div>
+                <div style="border:1px solid #E2E8F0;border-radius:6px;padding:8px;"><strong class="mono" style="color:var(--me-amber);">04</strong> <strong>Convívio:</strong> Encerramento informal com tutores convidados.</div>
+              </div>
+              <div style="font-size:11px;color:var(--me-muted);border-top:1px solid #E2E8F0;padding-top:8px;"><strong>Metas:</strong> Participação ≥ 80% · Avaliação ≥ 4/5 · Instalações próprias reduzem orçamento.</div>
+            </div>
+          </div>
+          <div class="col-5 card-navy" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber-warm);">Política de Confidencialidade</div>
+              <h3 style="font-size:16px;font-weight:700;margin:4px 0 12px;">Os tutores acedem às respostas individuais?</h3>
+              <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:12px;margin-bottom:10px;"><strong style="color:var(--me-amber-warm);">Recomendação: NÃO (Confidencial ao RH)</strong><p style="font-size:12px;margin-top:4px;line-height:1.35;">Como o tutor muitas vezes avalia a continuidade, expor respostas individuais gera autocensura e esconde riscos.</p></div>
+              <div style="font-size:12px;display:flex;flex-direction:column;gap:8px;line-height:1.35;">
+                <div>• <strong>Partilha com Tutores:</strong> Tendências agregadas por área/cluster e alertas acionáveis tratados pelo RH.</div>
+                <div>• <strong>Exceção:</strong> Autorização expressa do trainee ou risco crítico de segurança/conduta.</div>
+                <div>• <strong>Elegibilidade Team Building:</strong> Controla-se só <em>se preencheu</em> — nunca o conteúdo.</div>
+              </div>
+            </div>
+            <div style="font-size:11px;color:var(--me-amber-warm);border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;">Pendente de confirmação formal pelo RH/Direção.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">12 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 13: INDICADORES & RISCOS -->
+    <section class="slide slide-light" data-title="Indicadores & Riscos">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>13</span> · Arquitetura &amp; Implementações</div>
+          <h2 class="sh-title">Indicadores Controláveis e Matriz de Riscos</h2>
+          <p class="sh-sub">Indicadores obtidos diretamente dos formulários trimestrais e avaliações — alimentam a matriz de riscos sem trabalho extra.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-4 card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-blue);">Fonte: Formulários &amp; Avaliações</div>
+              <h3 style="font-size:15px;font-weight:700;color:var(--me-navy);margin-bottom:8px;">Indicadores Auditáveis</h3>
+              <div style="font-size:12px;display:flex;flex-direction:column;gap:6px;">
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:4px;"><span>Taxa resposta formulários</span><strong class="mono" style="color:var(--me-blue);">≥ 90%</strong></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:4px;"><span>Satisfação positiva (4x/ano)</span><strong class="mono" style="color:var(--me-blue);">≥ 90%</strong></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:4px;"><span>Critérios claros</span><strong class="mono" style="color:var(--me-blue);">≥ 85%</strong></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:4px;"><span>Avaliações entregues (3x)</span><strong class="mono" style="color:var(--me-blue);">100%</strong></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:4px;"><span>Rotações c/ 2 entregáveis</span><strong class="mono" style="color:var(--me-amber);">27 / 27</strong></div>
+                <div style="display:flex;justify-content:space-between;border-bottom:1px solid #F1F5F9;padding-bottom:4px;"><span>Evolução trimestral</span><strong class="mono" style="color:var(--me-amber);">Subida</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>Comunicação decisão</span><strong class="mono" style="color:var(--green);">≤ 10 dias</strong></div>
+              </div>
+            </div>
+            <div style="background:var(--me-blue-light);border:1px solid #C6DCF0;border-radius:6px;padding:8px;font-size:11px;color:var(--me-navy);">Cada alerta crítico no formulário trimestral sinaliza automaticamente o nível de risco (Estável / Crítico) para ação do RH.</div>
+          </div>
+          <div class="col-8 card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="background:var(--me-navy);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Matriz de Riscos Críticos</span><span style="color:var(--me-amber-warm);">R1, R5 e R6 exigem decisão da Direção</span></div>
+              <table>
+                <thead><tr><th>Risco</th><th>P/I</th><th>Sinal (Forms)</th><th>Medida Preventiva</th><th>Dono</th></tr></thead>
+                <tbody>
+                  <tr><td><strong class="mono" style="color:var(--me-amber);">R1</strong> Área sem capacidade</td><td class="mono">Alta/Alto</td><td>Sem supervisor</td><td>Validação Excel Jan + plano B cluster</td><td style="color:var(--me-blue);font-weight:700;">Chefias</td></tr>
+                  <tr><td><strong class="mono" style="color:var(--me-amber);">R2</strong> Buddy indisponível</td><td class="mono">Alta/Méd</td><td>2 faltas seguidas</td><td>Rácio 1:1–2 e troca em 10 dias</td><td style="color:var(--me-blue);font-weight:700;">RHD</td></tr>
+                  <tr><td><strong class="mono" style="color:var(--me-amber);">R3</strong> Tutores sem tempo</td><td class="mono">Méd/Alto</td><td>Forms em atraso</td><td>3 avaliações 5–7m + mensal opc.</td><td style="color:var(--me-blue);font-weight:700;">RHD</td></tr>
+                  <tr><td><strong class="mono" style="color:var(--me-amber);">R4</strong> Avaliação subjetiva</td><td class="mono">Méd/Alto</td><td>Notas dispersas</td><td>Escala 1–5 ligada plano + Comité</td><td style="color:var(--me-blue);font-weight:700;">RHD</td></tr>
+                  <tr><td><strong class="mono" style="color:var(--me-amber);">R5</strong> Expectativa de vaga</td><td class="mono">Méd/Alto</td><td>Assume contrato</td><td>Comunicar não-promessa até 31 Jan</td><td style="color:var(--me-amber);font-weight:700;">Direção</td></tr>
+                  <tr><td><strong class="mono" style="color:var(--me-amber);">R6</strong> Decisão tardia</td><td class="mono">Méd/Alto</td><td>Set sem comité</td><td>Data fixa 30 Set e fecho em Julho</td><td style="color:var(--me-amber);font-weight:700;">Direção</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-amber" style="border-radius:0;border-left:none;border-right:none;border-bottom:none;padding:9px 14px;font-size:11.5px;"><strong>Foco CEO:</strong> R1 (capacidade), R5 (não-promessa em Janeiro) e R6 (calendário 30 Setembro) dependem da Direção.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">13 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 14: PLANO TÉCNICO INTERNA VS EXTERNA -->
+    <section class="slide slide-light" data-title="Plano Técnico & ROI">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>14</span> · Próxima Edição &amp; Pilotos</div>
+          <h2 class="sh-title">Plano Técnico por Família: Interna vs. Externa</h2>
+          <p class="sh-sub">Proposta estruturada como caso de negócio para 2027/2028, avaliando pilotos internos exequíveis já em 2027.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-12" style="flex:1;">
+          <div class="col-7 card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;">
+            <div style="background:var(--me-navy);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>Plano por Família Profissional (12–24h · 15 áreas)</span><span style="font-weight:400;color:#CBD5E1;">50% no posto c/ Tutor</span></div>
+            <table>
+              <thead><tr><th>Família</th><th>Formação Recomendada</th><th>Horas</th><th>Via / Exequibilidade</th></tr></thead>
+              <tbody>
+                <tr><td><strong>SHEQ</strong></td><td>HSE operacional + investigação de incidentes</td><td class="mono" style="color:var(--me-amber);font-weight:700;">16h</td><td style="color:var(--green);font-weight:600;">Interna (Piloto 2027)</td></tr>
+                <tr><td><strong>SINF</strong></td><td>Fundamentos de redes + Power BI aplicado</td><td class="mono" style="color:var(--me-amber);font-weight:700;">16h</td><td style="color:var(--me-blue);font-weight:600;">Interna / Mista</td></tr>
+                <tr><td><strong>Metalomecânica</strong></td><td>Leitura de desenho + controlo de qualidade</td><td class="mono" style="color:var(--me-amber);font-weight:700;">18h</td><td style="color:var(--green);font-weight:600;">Interna (Oficina)</td></tr>
+                <tr><td><strong>Laboratório</strong></td><td>Ensaios de solos e betão + relatórios</td><td class="mono" style="color:var(--me-amber);font-weight:700;">16h</td><td style="color:var(--green);font-weight:600;">Interna</td></tr>
+                <tr><td><strong>Planeamento</strong></td><td>Planeamento de obra + software de obra</td><td class="mono" style="color:var(--me-amber);font-weight:700;">18h</td><td style="color:var(--me-amber);font-weight:600;">Externa / Cert.</td></tr>
+                <tr><td><strong>Gestão Equip.</strong></td><td>Gestão de ativos + manutenção preventiva</td><td class="mono" style="color:var(--me-amber);font-weight:700;">16h</td><td style="color:var(--me-blue);font-weight:600;">Interna / Externa</td></tr>
+                <tr><td><strong>Comercial / Orç.</strong></td><td>Orçamentação de obra + análise de preços</td><td class="mono" style="color:var(--me-amber);font-weight:700;">14h</td><td style="color:var(--green);font-weight:600;">Interna</td></tr>
+                <tr><td><strong>Aprovisionamentos</strong></td><td>Processo compra + catálogo &amp; stock mínimo</td><td class="mono" style="color:var(--me-amber);font-weight:700;">12h</td><td style="color:var(--green);font-weight:600;">Interna</td></tr>
+              </tbody>
+            </table>
+            <div style="padding:7px 14px;background:var(--me-canvas);border-top:1px solid var(--me-border);font-size:11px;color:var(--me-muted);margin-top:auto;">Cobre também Prefal (14h), Novicer (14h), Manutenção (16h), Produção (16h), Topografia (16h) e Mineração (16h).</div>
+          </div>
+          <div class="col-5" style="display:flex;flex-direction:column;gap:10px;justify-content:space-between;">
+            <div class="card"><div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-blue);">Caso de Negócio &amp; Impacto Financeiro</div><h3 style="font-size:14.5px;font-weight:700;margin:3px 0 6px;">Levantamento de Necessidades (LNF)</h3><p style="font-size:12px;color:var(--me-muted);line-height:1.35;">Antes de aprovar verba, a próxima edição mede lacuna técnica por área e compara retorno operacional vs. custo por trainee.</p></div>
+            <div style="background:var(--green-bg);border:1px solid var(--green-bd);border-radius:8px;padding:12px 14px;flex:1;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--green);font-size:13px;"><span>Formação Interna (Piloto 2027)</span><span class="mono">Custo ~0</span></div>
+              <p style="font-size:12px;margin-top:5px;line-height:1.35;">Ministrada por quadros internos da Mota-Engil. Benefício duplo: <strong>forma os trainees e refresca conhecimentos de outros colaboradores da área</strong>.</p>
+            </div>
+            <div class="card-amber" style="flex:1;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--me-amber);font-size:13px;"><span>Formação Externa (Próxima Edição)</span><span class="mono">Acordo Permanência</span></div>
+              <p style="font-size:12px;margin-top:5px;line-height:1.35;">Envolve custo direto. Exige aprovação orçamental e assinatura de <strong>Acordo de Permanência</strong> corporativo para proteger o investimento da empresa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">14 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 15: PROJETO FINAL, 360 E PEER NETWORK -->
+    <section class="slide slide-light" data-title="Projeto Final & 360º">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>15</span> · Próxima Edição &amp; Pilotos</div>
+          <h2 class="sh-title">Projeto Final, Avaliação 360º e Peer Network</h2>
+          <p class="sh-sub">Explicação didática de três conceitos de maturidade e o que é realista pilotar em 2027 vs. implementar em 2027/2028.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="grid-3" style="flex:1;">
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-amber);">Conceito 01 · Projeto Final</div>
+              <h3 style="font-size:16px;font-weight:700;color:var(--me-navy);margin:4px 0 8px;">O que é e como funciona</h3>
+              <p style="font-size:12px;color:var(--me-muted);line-height:1.35;">Trabalho prático (Ago–Out) sobre problema real, com <strong>Patrocinador da Área</strong> e defesa à Direção (relatório 6 pág. + 10 min).</p>
+              <div style="font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #E2E8F0;display:flex;flex-direction:column;gap:5px;">
+                <div><strong>Grupos:</strong> Equipas mistas 3–4 trainees/cluster.</div>
+                <div><strong>Critérios:</strong> Impacto (40%), viabilidade (30%), técnica (30%).</div>
+                <div><strong>Calendário:</strong> Tema Jul · Execução Ago–Set · Defesa Out.</div>
+              </div>
+            </div>
+            <div style="background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:6px;padding:9px;font-size:11.5px;"><strong>Exequibilidade:</strong> Opcional/piloto em 2–3 grupos este ano; obrigatório (5%) na próxima edição.</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--me-blue);">Conceito 02 · Avaliação 360º</div>
+              <h3 style="font-size:16px;font-weight:700;color:var(--me-navy);margin:4px 0 8px;">O que é e porque evoluir</h3>
+              <p style="font-size:12px;color:var(--me-muted);line-height:1.35;">Combina <strong>4 perspetivas</strong>: Chefia/Tutor, Supervisor de Rotação, Autoavaliação e feedback estruturado de colegas/equipa.</p>
+              <div style="font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #E2E8F0;display:flex;flex-direction:column;gap:5px;">
+                <div><strong>Vantagem:</strong> Reduz subjetividade de um único avaliador.</div>
+                <div><strong>Formato leve:</strong> Micro-formulário de 3m no fecho das rotações.</div>
+              </div>
+            </div>
+            <div style="background:var(--me-blue-light);border:1px solid #C6DCF0;border-radius:6px;padding:9px;font-size:11.5px;"><strong>Exequibilidade:</strong> Hoje avaliam <strong>Tutor/Chefia + Supervisor</strong>. 360º completo entra na <strong>próxima edição</strong>.</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--green);">Conceito 03 · Peer Network</div>
+              <h3 style="font-size:16px;font-weight:700;color:var(--me-navy);margin:4px 0 8px;">Troca rápida aos 6 meses</h3>
+              <p style="font-size:12px;color:var(--me-muted);line-height:1.35;">Além do encontro inicial na integração, adicionar <strong>1 sessão online de 20–30 min aos 6 meses (Maio)</strong> entre trainees e ex-trainees.</p>
+              <div style="font-size:12px;margin-top:10px;padding-top:10px;border-top:1px solid #E2E8F0;display:flex;flex-direction:column;gap:5px;">
+                <div><strong>Formato:</strong> 100% online, sem deslocação de obra.</div>
+                <div><strong>Impacto:</strong> Reduz isolamento nas 9 áreas únicas.</div>
+              </div>
+            </div>
+            <div style="background:var(--green-bg);border:1px solid var(--green-bd);border-radius:6px;padding:9px;font-size:11.5px;color:var(--green);"><strong>Exequibilidade: 100% viável JÁ em Maio 2027!</strong> Custo zero e zero peso para chefias.</div>
+          </div>
+        </div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">15 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 16: CRONOGRAMA CONSOLIDADO -->
+    <section class="slide slide-light" data-title="Cronograma Consolidado">
+      <div class="sh">
+        <div>
+          <div class="sh-kicker"><span>16</span> · Plano Consolidado &amp; Decisão</div>
+          <h2 class="sh-title">Plano de Atividades Consolidado (Dez 2026 – Out 2027)</h2>
+          <p class="sh-sub">Visão única integrada com todas as adaptações: 3 avaliações, 4 formulários de satisfação, Team Building de Abril e fecho em Setembro/Outubro.</p>
+        </div>
+        <div class="me-logo-slot"></div>
+      </div>
+      <div class="sm">
+        <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;" id="ganttContainer"></div>
+      </div>
+      <div class="sf"><span>START@ME · Edição 2026/2027 · Mota-Engil Angola</span><span class="mono">16 / 17</span></div>
+    </section>
+
+    <!-- SLIDE 17: PRÓXIMOS 90 DIAS E DECISÃO CEO -->
+    <section class="slide slide-navy" data-title="90 Dias & Decisão CEO">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.15);">
+        <div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--me-amber-warm);">17 · Próximos 90 Dias &amp; Fecho Executivo</div>
+          <h2 class="display" style="font-size:25px;font-weight:800;margin-top:2px;">O que pedimos hoje ao CEO e o plano até Fevereiro</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;"><svg width="24" height="24" viewBox="0 0 24 24"><rect x="0" y="0" width="11" height="11" fill="#F39200"/><rect x="13" y="0" width="11" height="11" fill="#0073C6"/><rect x="0" y="13" width="11" height="11" fill="#E87722"/><rect x="13" y="13" width="11" height="11" fill="#00579D"/></svg><div><div style="font-weight:800;font-size:13px;">MOTA-ENGIL</div><div style="font-size:8.5px;letter-spacing:0.28em;color:#CBD5E1;text-align:center;">ANGOLA</div></div></div>
+      </div>
+
+      <div class="grid-12" style="margin:auto 0;">
+        <div class="col-5" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card-navy">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber-warm);margin-bottom:10px;">Decisões Pedidas Hoje (CEO / Direção)</div>
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:12.5px;">
+              <div><strong style="color:var(--me-amber-warm);">1. Aprovar arquitetura:</strong> Rotações em clusters, Buddy e Supervisor de Rotação.</div>
+              <div><strong style="color:var(--me-amber-warm);">2. Aprovar grelha de 100 pts:</strong> Forms 5–7m (3x: Jan/Fev, Abr, Jul) e notas mínimas.</div>
+              <div><strong style="color:var(--me-amber-warm);">3. Autorizar calendário 30 Set:</strong> Comunicação individual até 30 Set e contratos em Outubro.</div>
+            </div>
+          </div>
+          <div class="card-navy" style="background:rgba(255,255,255,0.05);">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:#CBD5E1;margin-bottom:8px;">Execução Imediata em Janeiro</div>
+            <div style="font-size:12px;display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;justify-content:space-between;"><span>Validar clusters e Excel</span><span class="mono" style="color:var(--me-amber-warm);">15 Jan</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Nomear buddies e supervisores</span><span class="mono" style="color:var(--me-amber-warm);">22 Jan</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Comunicar critérios aos trainees</span><span class="mono" style="color:var(--me-amber-warm);">31 Jan</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-4 card" style="color:#132238;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-blue);margin-bottom:8px;">Próximos 90 Dias (Dez – Fev)</div>
+            <div style="font-size:12px;display:flex;flex-direction:column;gap:10px;line-height:1.35;">
+              <div style="border-bottom:1px solid #E2E8F0;padding-bottom:8px;"><strong class="mono" style="color:var(--me-amber);">DEZEMBRO 2026</strong><br>Aprovação, consolidação da <strong>lista de tutores (já definidos desde o início)</strong> e envio do modelo Excel às chefias.</div>
+              <div style="border-bottom:1px solid #E2E8F0;padding-bottom:8px;"><strong class="mono" style="color:var(--me-blue);">JANEIRO 2027</strong><br>1.º Form. Satisfação (5 Jan), validação rotações (15 Jan), buddies/supervisores (22 Jan) e critérios aos trainees (31 Jan).</div>
+              <div><strong class="mono" style="color:var(--green);">FEVEREIRO 2027</strong><br>1.ª Avaliação pós-férias, 1.º Comité, Formação 1 e arranque da <strong>Rotação 1</strong> (SHEQ Onda 1).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-3 card-navy" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--me-amber-warm);margin-bottom:10px;">Informação a Confirmar</div>
+            <ul style="list-style:none;font-size:11.5px;display:flex;flex-direction:column;gap:8px;color:#E2E8F0;line-height:1.35;">
+              <li>1. Datas oficiais por contrato</li>
+              <li>2. Vagas previstas para 2027</li>
+              <li>3. Formadores técnicos internos</li>
+              <li>4. Orçamento Formação &amp; Team Building</li>
+              <li>5. Política formal de confidencialidade</li>
+              <li>6. Lista nominal de tutores por área</li>
+            </ul>
+          </div>
+          <div style="font-size:11px;color:#CBD5E1;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;">RHD &amp; Formação · Mota-Engil Angola</div>
+        </div>
+      </div>
+
+      <div style="background:var(--me-amber);color:#fff;border-radius:8px;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px;">
+        <span>Pedido à Direção: Aprovação das 3 decisões hoje para que Janeiro seja execução disciplinada e não negociação.</span>
+        <span class="mono">17 / 17</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Overview Modal -->
+<div class="overview-modal no-print" id="overviewModal">
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.15);padding-bottom:14px;">
+    <div><h3 style="font-size:19px;">Índice Executivo da Apresentação (17 Slides)</h3><p style="font-size:12.5px;color:#CBD5E1;">Clique num cartão para navegar diretamente (Atalho: tecla G)</p></div>
+    <button type="button" class="btn-ctrl" onclick="toggleOverview()">Fechar</button>
+  </div>
+  <div class="ov-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let idx = 0;
+
+  // Inject Mota-Engil Light Logo in all .me-logo-slot
+  document.querySelectorAll('.me-logo-slot').forEach(el => {
+    el.innerHTML = `<div style="display:flex;align-items:center;gap:9px;"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="0" y="0" width="11" height="11" fill="#F39200"/><rect x="13" y="0" width="11" height="11" fill="#0073C6"/><rect x="0" y="13" width="11" height="11" fill="#E87722"/><rect x="13" y="13" width="11" height="11" fill="#00579D"/></svg><div><div style="font-weight:800;font-size:12.5px;color:#0B2545;letter-spacing:0.05em;">MOTA-ENGIL</div><div style="font-size:8px;letter-spacing:0.26em;color:#5B6773;text-align:center;">ANGOLA</div></div></div>`;
+  });
+
+  // Slide 2 timeline
+  const m13 = [
+    {m:'OUT 26',bg:'#00579D',c:'#fff'},{m:'NOV 26',bg:'#00579D',c:'#fff'},{m:'DEZ 26',bg:'#E87722',c:'#fff'},
+    {m:'JAN 27',bg:'#0B2545',c:'#fff'},{m:'FEV 27',bg:'#E8EEF5',c:'#4B5563'},{m:'MAR 27',bg:'#E8EEF5',c:'#4B5563'},
+    {m:'ABR 27',bg:'#E8EEF5',c:'#4B5563'},{m:'MAI 27',bg:'#E8EEF5',c:'#4B5563'},{m:'JUN 27',bg:'#E8EEF5',c:'#4B5563'},
+    {m:'JUL 27',bg:'#E8EEF5',c:'#4B5563'},{m:'AGO 27',bg:'#E8EEF5',c:'#4B5563'},{m:'SET 27',bg:'#E8EEF5',c:'#4B5563'},
+    {m:'OUT 27',bg:'#166534',c:'#fff'}
+  ];
+  document.getElementById('m13Bar').innerHTML = m13.map(x => `<div class="mono" style="background:${x.bg};color:${x.c};padding:7px 2px;border-radius:4px;text-align:center;font-size:10px;font-weight:700;">${x.m}</div>`).join('');
+
+  // Slide 5 population chart
+  const pop = [
+    ['SHEQ',6,'2 ondas'],['SINF',3,'Grupo 3'],['Metalomecânica',3,'Grupo 3'],['Laboratório',2,'Par'],
+    ['Novicer',2,'Par'],['Comercial – Orçamentação',2,'Par'],['Gestão de Equipamentos',1,'Individual'],
+    ['Aprovisionamentos – Materiais',1,'Individual'],['Prefal',1,'Individual'],['Manutenção',1,'Individual'],
+    ['Aprovisionamentos – Peças',1,'Individual'],['Produção',1,'Individual'],['Planeamento',1,'Individual'],
+    ['Topografia',1,'Individual'],['Mineração e Agregados',1,'Individual']
+  ];
+  document.getElementById('popChart').innerHTML = pop.map(([name,n,tag]) => {
+    const color = n===6 ? '#E87722' : n>=2 ? '#00579D' : '#94A3B8';
+    return `<div style="display:grid;grid-template-columns:4fr 5fr 1fr 2fr;gap:8px;align-items:center;font-size:11.5px;">
+      <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
+      <div style="background:#F1F5F9;height:14px;border-radius:3px;overflow:hidden;"><div style="width:${(n/6)*100}%;height:100%;background:${color};"></div></div>
+      <div class="mono" style="text-align:right;font-weight:700;">${n}</div>
+      <div style="font-size:10.5px;color:#5B6773;">${tag}</div>
+    </div>`;
+  }).join('');
+
+  // Slide 9 Interactive Rotation Tabs + CSV
+  const clustersHtml = `<div class="grid-3" style="flex:1;">
+    <div class="card"><div><div class="mono" style="color:var(--me-amber);font-weight:700;font-size:10.5px;">C1</div><h4 style="font-size:14px;color:var(--me-navy);margin:2px 0 6px;">Segurança, Qualidade e Operação</h4><div style="color:var(--me-blue);font-size:12px;font-weight:600;">SHEQ · Laboratório · Produção · Mineração · Topografia</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:6px;">O risco e a qualidade explicam-se na operação. SHEQ (6) roda em 2 ondas.</p></div></div>
+    <div class="card"><div><div class="mono" style="color:var(--me-amber);font-weight:700;font-size:10.5px;">C2</div><h4 style="font-size:14px;color:var(--me-navy);margin:2px 0 6px;">Engenharia e Planeamento</h4><div style="color:var(--me-blue);font-size:12px;font-weight:600;">Planeamento · Produção · Gestão Equip. · Topografia · Comercial</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:6px;">Prazo, custo, medição e método construtivo andam juntos.</p></div></div>
+    <div class="card"><div><div class="mono" style="color:var(--me-amber);font-weight:700;font-size:10.5px;">C3</div><h4 style="font-size:14px;color:var(--me-navy);margin:2px 0 6px;">Equipamentos e Manutenção</h4><div style="color:var(--me-blue);font-size:12px;font-weight:600;">Gestão Equipamentos · Manutenção · Metalomecânica · Aprov. Peças</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:6px;">Disponibilidade mecânica e fiabilidade de frota são a competência comum.</p></div></div>
+    <div class="card"><div><div class="mono" style="color:var(--me-amber);font-weight:700;font-size:10.5px;">C4</div><h4 style="font-size:14px;color:var(--me-navy);margin:2px 0 6px;">Aprovisionamento e Suporte</h4><div style="color:var(--me-blue);font-size:12px;font-weight:600;">Aprov. Materiais · Aprov. Peças · SINF</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:6px;">Fluxos de compra, ERP, sistemas e controlo de stock.</p></div></div>
+    <div class="card"><div><div class="mono" style="color:var(--me-amber);font-weight:700;font-size:10.5px;">C5</div><h4 style="font-size:14px;color:var(--me-navy);margin:2px 0 6px;">Unidades e Produção Especializada</h4><div style="color:var(--me-blue);font-size:12px;font-weight:600;">Prefal · Novicer · Metalomecânica · Laboratório · Comercial</div><p style="font-size:11.5px;color:var(--me-muted);margin-top:6px;">Fabrico industrial, controlo dimensional e resposta ao cliente.</p></div></div>
+    <div class="card-navy" style="display:flex;flex-direction:column;justify-content:space-between;"><div><div style="font-size:10.5px;color:var(--me-amber-warm);font-weight:700;text-transform:uppercase;">Como a Chefia decide</div><p style="font-size:12px;margin-top:6px;line-height:1.4;">O RHD envia o <strong>modelo Excel</strong>; a chefia/tutor indica em que áreas do cluster o trainee passa e que competências desenvolve.</p></div><div style="font-size:11px;color:var(--me-amber-warm);font-weight:700;border-top:1px solid rgba(255,255,255,0.14);padding-top:8px;">Prazo: 15 de Janeiro de 2027</div></div>
+  </div>`;
+
+  const matrixHtml = `<div class="card" style="padding:0;overflow:auto;flex:1;"><table class="th-navy"><thead><tr><th>Origem</th><th>Rotação Possível</th><th>Objetivo</th><th>Competência</th><th>Dur.</th><th>Validação</th></tr></thead><tbody>
+    <tr><td><strong>SHEQ</strong></td><td style="color:var(--me-blue);font-weight:600;">Produção</td><td>Ver o risco na operação</td><td>Leitura de risco</td><td class="mono">3m (Onda)</td><td>Capacidade/seg.</td></tr>
+    <tr><td><strong>SHEQ</strong></td><td style="color:var(--me-blue);font-weight:600;">Laboratório</td><td>Risco vs. qualidade produto</td><td>Amostragem/ensaios</td><td class="mono">3m (Onda)</td><td>Vaga laboratório</td></tr>
+    <tr><td><strong>SINF</strong></td><td style="color:var(--me-blue);font-weight:600;">Aprovisionamentos</td><td>Processo de compra</td><td>Dados e ERP</td><td class="mono">3m</td><td>Acesso ERP</td></tr>
+    <tr><td><strong>Metalomecânica</strong></td><td style="color:var(--me-blue);font-weight:600;">Manutenção</td><td>Fiabilidade e diagnóstico</td><td>Diagnóstico avaria</td><td class="mono">3m</td><td>Oficina</td></tr>
+    <tr><td><strong>Laboratório</strong></td><td style="color:var(--me-blue);font-weight:600;">SHEQ</td><td>Gestão e auditoria</td><td>Auditoria interna</td><td class="mono">3m</td><td>Chefia SHEQ</td></tr>
+    <tr><td><strong>Novicer</strong></td><td style="color:var(--me-blue);font-weight:600;">Metalomecânica</td><td>Processo de fabrico</td><td>Controlo dimensional</td><td class="mono">3m</td><td>Capacidade unid.</td></tr>
+    <tr><td><strong>Comercial – Orç.</strong></td><td style="color:var(--me-blue);font-weight:600;">Planeamento</td><td>Custo, prazo, produtividade</td><td>Medições/cronograma</td><td class="mono">3m</td><td>Chefia plan.</td></tr>
+    <tr><td><strong>Gestão Equip.</strong></td><td style="color:var(--me-blue);font-weight:600;">Manutenção</td><td>Disponibilidade frota</td><td>Manut. preventiva</td><td class="mono">3m</td><td>Oficina central</td></tr>
+    <tr><td><strong>Prefal</strong></td><td style="color:var(--me-blue);font-weight:600;">Produção</td><td>Pré-fabricação em obra</td><td>Coord. produção</td><td class="mono">3m</td><td>Estaleiro</td></tr>
+    <tr><td><strong>Manutenção</strong></td><td style="color:var(--me-blue);font-weight:600;">Gestão Equip.</td><td>Gestão de ativos</td><td>Indicadores frota</td><td class="mono">3m</td><td>Sistema gestão</td></tr>
+    <tr><td><strong>Planeamento</strong></td><td style="color:var(--me-blue);font-weight:600;">Comercial – Orç.</td><td>Proposta técnica/econ.</td><td>Orçamentação</td><td class="mono">3m</td><td>Chefia comercial</td></tr>
+    <tr><td><strong>Topografia</strong></td><td style="color:var(--me-blue);font-weight:600;">Mineração e Agreg.</td><td>Levantamento em lavra</td><td>Medição e controlo</td><td class="mono">3m</td><td>Frente de lavra</td></tr>
+    <tr><td><strong>Mineração</strong></td><td style="color:var(--me-blue);font-weight:600;">Laboratório</td><td>Qualidade agregados</td><td>Ensaios agregados</td><td class="mono">3m</td><td>Vaga laboratório</td></tr>
+  </tbody></table></div>`;
+
+  const excelHtml = `<div class="card" style="padding:0;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+    <div>
+      <div style="background:var(--green);color:#fff;padding:8px 14px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;"><span>Modelo Excel para Chefias e Tutores (Exemplo Preenchido)</span><span class="mono">Entrega até 15 Jan</span></div>
+      <table><thead><tr><th>Trainee &amp; Origem</th><th>Tutor / Cluster</th><th>Onda &amp; Destino R1</th><th>Competências</th><th>2 Entregáveis</th><th>Estado</th></tr></thead><tbody>
+        <tr><td><strong>Ana M. (SHEQ)</strong></td><td>Chefia SHEQ<br><span style="color:var(--me-blue);">Cluster 1</span></td><td><strong style="color:var(--me-amber);">Produção</strong><br>Onda 1 · Eng. Obra</td><td>Leitura de risco; inspeção prévia; DDS</td><td>1) Checklist risco; 2) Relatório 2 inspeções</td><td style="color:var(--green);font-weight:700;">Validado</td></tr>
+        <tr><td><strong>Carlos T. (SINF)</strong></td><td>Coord. SINF<br><span style="color:var(--me-blue);">Cluster 4</span></td><td><strong style="color:var(--me-amber);">Aprov. Materiais</strong><br>Única · Chefia Aprov.</td><td>Fluxo requisições; ERP; stock crítico</td><td>1) Mapa gargalos ERP; 2) Painel pedidos</td><td style="color:var(--green);font-weight:700;">Validado</td></tr>
+        <tr><td><strong>Paulo K. (Metal.)</strong></td><td>Resp. Oficina<br><span style="color:var(--me-blue);">Cluster 3</span></td><td><strong style="color:var(--me-amber);">Manutenção</strong><br>Única · Sup. Manut.</td><td>Diagnóstico avarias; manutenção prev.</td><td>1) Causa-raiz; 2) Registo 5 intervenções</td><td style="color:var(--warn);font-weight:700;">Pendente 15 Jan</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card-amber" style="border-radius:0;border-left:none;border-right:none;border-bottom:none;font-size:12px;"><strong>Como funciona:</strong> RHD envia o modelo pré-preenchido; a chefia/tutor apenas confirma destino no cluster, competências e supervisor recetor.</div>
+  </div>`;
+
+  function setRotTab(tab, btn) {
+    document.querySelectorAll('.tab-group .tab-btn').forEach(b => b.classList.remove('active','active-amber'));
+    if (btn) btn.classList.add(tab==='excel' ? 'active-amber' : 'active');
+    document.getElementById('rotContent').innerHTML = tab==='clusters' ? clustersHtml : tab==='matrix' ? matrixHtml : excelHtml;
+  }
+  setRotTab('clusters', document.querySelector('.tab-group .tab-btn'));
+
+  function downloadExcelCsv() {
+    const csv = '\uFEFFArea_Origem;Nome_Trainee;Tutor;Cluster;Onda;Rotacao_1;Competencias;Dois_Entregaveis;Supervisor_Recetor;Validacao\r\n' +
+      'SHEQ;Exemplo 01;Chefia SHEQ;Cluster 1;Onda 1 (Fev-Abr);Produção;Leitura de risco em obra;1) Checklist; 2) Relatorio;Eng. Produção;Validado\r\n' +
+      'SINF;Exemplo 02;Coord. SINF;Cluster 4;Unica (Fev-Abr);Aprovisionamentos;Fluxo ERP e stock;1) Mapa ERP; 2) Painel;Chefia Aprov.;Validado\r\n';
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'START_ME_2026-2027_Modelo_Rotacoes_Chefias.csv';
+    a.click();
+  }
+
+  // Slide 11 Interactive Simulator
+  let simMode = 'atual';
+  let simScores = { entrega: 4, tecnica: 4, evolucao: 4, autonomia: 3, comunicacao: 4, conduta: 5, projeto: 4 };
+  function setSimMode(m) {
+    simMode = m;
+    document.getElementById('simModeAtual').className = 'tab-btn ' + (m==='atual' ? 'active' : '');
+    document.getElementById('simModeFuturo').className = 'tab-btn ' + (m==='futuro' ? 'active-amber' : '');
+    renderSim();
+  }
+  function applyPreset(p) {
+    if (p==='top') simScores = { entrega: 5, tecnica: 4, evolucao: 5, autonomia: 4, comunicacao: 4, conduta: 5, projeto: 5 };
+    else if (p==='mid') simScores = { entrega: 4, tecnica: 4, evolucao: 4, autonomia: 3, comunicacao: 4, conduta: 4, projeto: 4 };
+    else simScores = { entrega: 3, tecnica: 3, evolucao: 3, autonomia: 3, comunicacao: 3, conduta: 4, projeto: 3 };
+    renderSim();
+  }
+  function setCritScore(k, v) { simScores[k] = v; renderSim(); }
+  function renderSim() {
+    const w = simMode==='atual'
+      ? { entrega:30, tecnica:20, evolucao:15, autonomia:15, comunicacao:10, conduta:10, projeto:0 }
+      : { entrega:25, tecnica:20, evolucao:15, autonomia:15, comunicacao:10, conduta:10, projeto:5 };
+    const list = [
+      { k:'entrega', l:'01. Entrega e qualidade (Plano)', s:'Chefia / Sup.', w:w.entrega },
+      { k:'tecnica', l:'02. Domínio técnico da família', s:'Tutor / Sup.', w:w.tecnica },
+      { k:'evolucao', l:'03. Aprendizagem e evolução', s:'Tutor + RHD', w:w.evolucao },
+      { k:'autonomia', l:'04. Autonomia e resolução', s:'Chefia / Sup.', w:w.autonomia },
+      { k:'comunicacao', l:'05. Comunicação e equipa', s:'Tutor / Equipa', w:w.comunicacao },
+      { k:'conduta', l:'06. Responsabilidade e SHEQ', s:'Chefia + RHD', w:w.conduta },
+    ];
+    if (simMode==='futuro') list.push({ k:'projeto', l:'07. Projeto final e defesa', s:'Júri', w:w.projeto });
+
+    let total = 0;
+    document.getElementById('simRows').innerHTML = list.map(c => {
+      const pts = (simScores[c.k]/5)*c.w;
+      total += pts;
+      const btns = [1,2,3,4,5].map(n => `<button type="button" class="score-btn ${simScores[c.k]===n?'active':''}" onclick="setCritScore('${c.k}',${n})">${n}</button>`).join('');
+      return `<div style="display:grid;grid-template-columns:5fr 5fr 2fr;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid #F1F5F9;font-size:11.5px;">
+        <div><strong>${c.l}</strong><div style="font-size:10px;color:#5B6773;">${c.s} · Peso ${c.w}%</div></div>
+        <div style="display:flex;gap:4px;justify-content:center;">${btns}</div>
+        <div class="mono" style="text-align:right;font-weight:700;">${pts.toFixed(1)} <span style="font-weight:400;color:#5B6773;">/ ${c.w}</span></div>
+      </div>`;
+    }).join('');
+
+    const techPct = (simScores.tecnica/5)*100;
+    let band = { t:'Não elegível', sub:'Abaixo dos mínimos', bg:'var(--red-bg)', bd:'var(--red-bd)', c:'var(--red)' };
+    if (total>=85 && techPct>=60) band = { t:'Pronto para continuidade', sub:'Recomendação direta (se houver vaga)', bg:'var(--green-bg)', bd:'var(--green-bd)', c:'var(--green)' };
+    else if (total>=70 && techPct>=60) band = { t:'Elegível', sub:'Cumpre mínimos · plano desenvolvimento', bg:'var(--me-blue-light)', bd:'#C6DCF0', c:'var(--me-blue)' };
+    else if (total>=60) band = { t:'Em observação', sub:'Sem recomendação · recuperação até Julho', bg:'var(--warn-bg)', bd:'var(--warn-bd)', c:'var(--warn)' };
+
+    const resBox = document.getElementById('simResultBox');
+    resBox.style.background = band.bg; resBox.style.borderColor = band.bd;
+    resBox.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#5B6773;">Pontuação Consolidada</div><div class="mono" style="font-size:32px;font-weight:800;color:${band.c};line-height:1;margin-top:4px;">${total.toFixed(1)} <span style="font-size:16px;">/ 100</span></div></div>
+      <div style="text-align:right;"><div style="font-size:10px;color:#5B6773;font-weight:700;">NOTA TÉCNICA</div><div class="mono" style="font-size:18px;font-weight:800;">${techPct.toFixed(0)}%</div></div>
+    </div><div style="font-weight:800;font-size:15px;color:${band.c};margin-top:8px;">${band.t}</div><div style="font-size:12px;">${band.sub}</div>`;
+
+    const weakest = [...list].sort((a,b)=>simScores[a.k]-simScores[b.k])[0];
+    document.getElementById('simFeedbackText').innerHTML = `<strong>Entrega RH:</strong> Após o Forms de 5–7 min, o RHD gera este resumo para a Chefia e o Trainee antes da reunião trimestral.<br><br><strong>Foco de melhoria sugerido:</strong> <span style="color:var(--me-blue);font-weight:700;">${weakest.l}</span> (${simScores[weakest.k]}/5). Subir 1 nível soma +${((1/5)*weakest.w).toFixed(1)} pontos globais.`;
+  }
+  renderSim();
+
+  // Slide 16 Gantt
+  (function renderGantt() {
+    const months = ['DEZ','JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT'];
+    const tracks = [
+      { n:'Consolidação na área de origem', s:0, l:2, c:'#0B2545', t:'Férias Dez · Base Jan' },
+      { n:'Rotação 1 (3 meses · Onda 1 SHEQ)', s:2, l:3, c:'#00579D', t:'Fev – Abr · 2 entregáveis' },
+      { n:'Rotação 2 (3 meses · Onda 2 SHEQ)', s:5, l:3, c:'#0073C6', t:'Mai – Jul · 2 entregáveis' },
+      { n:'Consolidação & Job Shadowing (opc.)', s:8, l:2, c:'#E87722', t:'Ago – Set · Foco vaga-alvo' },
+      { n:'Encerramento & Contratos', s:10, l:1, c:'#166534', t:'Out 27' }
+    ];
+    const pts = [
+      { n:'Avaliação Desempenho Forms (3x)', m:{1:'Av.1',4:'Av.2',7:'Av.3'}, c:'#00579D' },
+      { n:'Formulários de Satisfação (4x)', m:{1:'5 Jan',4:'5 Abr',7:'5 Jul',10:'Out'}, c:'#E87722' },
+      { n:'Comités de Talento (3x)', m:{2:'1.º Fev',6:'2.º Jun',9:'3.º Set'}, c:'#6D28D9' },
+      { n:'Encontro Tutores + Team Building', m:{4:'Abril'}, c:'#EA580C' },
+      { n:'Formações Comportamentais & Peer', m:{2:'F1',5:'F2+Peer',8:'F3'}, c:'#0F766E' },
+      { n:'Comunicação Individual Decisão', m:{9:'30 Set'}, c:'#B91C1C' }
+    ];
+    let h = `<div style="display:grid;grid-template-columns:4fr 8fr;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--me-border);align-items:center;"><div style="font-size:11.5px;font-weight:700;color:var(--me-navy);text-transform:uppercase;">Fluxo / Marco</div><div style="display:grid;grid-template-columns:repeat(11,1fr);gap:4px;">${months.map((m,i)=>`<div class="mono" style="text-align:center;font-size:10.5px;font-weight:700;padding:4px 0;border-radius:4px;background:${i===0?'#E87722':'#F1F5F9'};color:${i===0?'#fff':'#0B2545'};">${m}</div>`).join('')}</div></div>`;
+    h += `<div style="display:flex;flex-direction:column;gap:6px;">` + tracks.map(tr => {
+      let cells = '';
+      for(let i=0;i<11;i++){
+        if(i===tr.s) cells += `<div style="grid-column:span ${tr.l};background:${tr.c};color:#fff;font-size:10.5px;font-weight:600;padding:5px 8px;border-radius:4px;white-space:nowrap;overflow:hidden;">${tr.t}</div>`;
+        else if(i<tr.s || i>=tr.s+tr.l) cells += `<div style="height:24px;background:#F8FAFC;border-radius:4px;"></div>`;
+      }
+      return `<div style="display:grid;grid-template-columns:4fr 8fr;gap:8px;align-items:center;font-size:11.5px;"><div style="font-weight:600;">${tr.n}</div><div style="display:grid;grid-template-columns:repeat(11,1fr);gap:4px;">${cells}</div></div>`;
+    }).join('') + `</div><div style="border-top:1px solid var(--me-border);"></div><div style="display:flex;flex-direction:column;gap:6px;">` + pts.map(p => {
+      let cells = months.map((_,i)=> p.m[i] ? `<div style="background:${p.c};color:#fff;font-size:9.5px;font-weight:700;padding:4px 2px;border-radius:4px;text-align:center;">${p.m[i]}</div>` : `<div style="height:22px;background:#F8FAFC;border-radius:4px;"></div>`).join('');
+      return `<div style="display:grid;grid-template-columns:4fr 8fr;gap:8px;align-items:center;font-size:11.5px;"><div>${p.n}</div><div style="display:grid;grid-template-columns:repeat(11,1fr);gap:4px;">${cells}</div></div>`;
+    }).join('') + `</div><div style="border-top:1px solid var(--me-border);padding-top:8px;display:flex;justify-content:space-between;font-size:11px;color:var(--me-muted);"><span><strong>Cadência:</strong> Tutor mensal opc. / trimestral obrig.; Buddy 20–30m/mês.</span><strong class="mono" style="color:var(--me-navy);">30 Set (Decisão) → Out (Contratos)</strong></div>`;
+    document.getElementById('ganttContainer').innerHTML = h;
+  })();
+
+  // Build Overview Grid
+  document.getElementById('overviewGrid').innerHTML = slides.map((s,i) => `
+    <button type="button" class="ov-card ${i===0?'current':''}" onclick="goSlide(${i});toggleOverview();">
+      <div class="mono" style="font-size:11px;color:var(--me-amber-warm);margin-bottom:4px;">SLIDE ${String(i+1).padStart(2,'0')}</div>
+      <div style="font-weight:700;font-size:13.5px;">${s.dataset.title}</div>
+    </button>
+  `).join('');
+
+  function updateUI() {
+    slides.forEach((s,i) => s.classList.toggle('active', i===idx));
+    document.getElementById('slideCounter').textContent = `${String(idx+1).padStart(2,'0')} / ${slides.length}`;
+    document.getElementById('btnPrev').disabled = idx===0;
+    document.getElementById('btnNext').disabled = idx===slides.length-1;
+    document.querySelectorAll('.ov-card').forEach((c,i)=>c.classList.toggle('current', i===idx));
+    document.querySelectorAll('.topbar-nav button').forEach(b => {
+      const sec = Number(b.dataset.sec);
+      const active = (sec===0 && idx<=2) || (sec===3 && idx>=3 && idx<=4) || (sec===5 && idx>=5 && idx<=12 && idx!==10) || (sec===10 && idx===10) || (sec===13 && idx>=13 && idx<=14) || (sec===15 && idx>=15);
+      b.classList.toggle('active', active);
+    });
+  }
+  function goSlide(n) { idx = Math.max(0, Math.min(slides.length-1, n)); updateUI(); }
+  function nextSlide() { goSlide(idx+1); }
+  function prevSlide() { goSlide(idx-1); }
+  function toggleOverview() { document.getElementById('overviewModal').classList.toggle('open'); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) { document.documentElement.requestFullscreen().catch(()=>{}); document.body.classList.add('fs-mode'); }
+    else { document.exitFullscreen().catch(()=>{}); document.body.classList.remove('fs-mode'); }
+  }
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) document.body.classList.remove('fs-mode');
+    scaleDeck();
+  });
+  function scaleDeck() {
+    const st = document.querySelector('.stage');
+    const pad = document.body.classList.contains('fs-mode') ? 24 : 36;
+    const sc = Math.min((st.clientWidth - pad)/1280, (st.clientHeight - pad)/720, 1.35);
+    document.getElementById('deckScaler').style.transform = `scale(${sc})`;
+  }
+  window.addEventListener('resize', scaleDeck);
+  document.addEventListener('keydown', e => {
+    if (e.key==='ArrowRight' || e.key===' ' || e.key==='PageDown') { e.preventDefault(); nextSlide(); }
+    else if (e.key==='ArrowLeft' || e.key==='PageUp') { e.preventDefault(); prevSlide(); }
+    else if (e.key==='g' || e.key==='G') toggleOverview();
+    else if (e.key==='f' || e.key==='F') toggleFullscreen();
+    else if (e.key==='Escape') document.getElementById('overviewModal').classList.remove('open');
+  });
+  updateUI();
+  scaleDeck();
+</script>
+</body>
+</html>

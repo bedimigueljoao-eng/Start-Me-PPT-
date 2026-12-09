@@ -1,0 +1,8 @@
+{
+  "name": "START@ME 2026/2027 — Apresentação Executiva CEO | Mota-Engil Angola",
+  "description": "Apresentação executiva interativa do programa START@ME Edição 2026/2027 da Mota-Engil Angola: plano de atividades, diagnóstico, arquitetura de rotações, buddy, grelha de 100 pontos e plano de decisão para o CEO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
