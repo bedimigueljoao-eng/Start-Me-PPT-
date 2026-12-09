@@ -34,7 +34,7 @@ export const StartMeBrandLockup: React.FC<{ compact?: boolean }> = ({ compact = 
   return (
     <div className="flex items-center gap-2.5 select-none">
       <img
-        src="/assets/aistudio/starteMe_8d818f35.png"
+        src={`${import.meta.env.BASE_URL}assets/aistudio/starteMe_8d818f35.png`}
         alt="START@ME Global Talent Program"
         referrerPolicy="no-referrer"
         className={compact ? 'h-8 w-auto object-contain rounded bg-white/95 px-1.5 py-0.5' : 'h-12 w-auto object-contain rounded-md bg-white px-2.5 py-1'}

@@ -16,5 +16,12 @@
   <body class="bg-[#0B192C] text-slate-900 antialiased selection:bg-[#E87722]/20 selection:text-[#0B2545]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      window.addEventListener('load', function () {
+        if (!window.__STARTME_BOOTED__) {
+          window.location.replace('./docs/index.html');
+        }
+      });
+    </script>
   </body>
 </html>

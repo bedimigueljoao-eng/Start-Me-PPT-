@@ -223,7 +223,7 @@ export default function App() {
           </button>
 
           <a
-            href="/START_ME_2026-2027_Apresentacao_CEO.html"
+            href={`${import.meta.env.BASE_URL}START_ME_2026-2027_Apresentacao_CEO.html`}
             download="START_ME_2026-2027_Apresentacao_CEO.html"
             className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#E87722] hover:bg-[#F39200] text-white text-[12px] font-semibold whitespace-nowrap transition-colors"
           >
